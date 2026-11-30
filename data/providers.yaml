@@ -364,6 +364,22 @@ comparison_tools:
       en: "Community-submitted; claims 50+ models incl. OpenAI/Anthropic/Google/DeepSeek/xAI."
       zh-TW: "社群投稿；宣稱 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
       zh-CN: "社区投稿；宣称 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
+  - name: 小鱼API (XiaoYu API)
+    url: https://xyuai.cc
+    type: mixed
+    status: unverified
+    payment: [alipay, wechat]
+    models: [openai, anthropic, gemini, deepseek, xai]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible /v1 endpoint with Alipay/WeChat payment and public model and pricing pages."
+      zh-TW: "OpenAI 相容 /v1 端點，支援支付寶/微信付款，並有公開模型與價格頁。"
+      zh-CN: "OpenAI 兼容 /v1 端点，支持支付宝/微信付款，并有公开模型与价格页。"
 global_gateways:
   - name: OpenRouter
     url: https://openrouter.ai

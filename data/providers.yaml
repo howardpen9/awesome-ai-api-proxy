@@ -788,6 +788,24 @@ global_gateways:
       zh-TW: "相容 OpenAI 與 Anthropic 協定的 API 閘道，提供 /v1/chat/completions、/v1/responses 與 /v1/messages 端點，支援預付按量計費、金鑰花費上限與模型白名單。"
       zh-CN: "兼容 OpenAI 与 Anthropic 协议的 API 网关，提供 /v1/chat/completions、/v1/responses 与 /v1/messages 端点，支持预付按量计费、密钥花费上限与模型白名单。"
 
+  # Self-submitted by the operator (Belousov Pavel, self-employed, RU). Not
+  # independently verified: status unverified, no snapshot prices yet.
+  - name: AstraPro
+    url: https://astrapro.shop
+    type: mixed
+    status: unverified
+    payment: [card]
+    models: [anthropic]
+    model_count: 11
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

@@ -560,3 +560,5 @@ any service. Many relays operate in legal grey areas and may violate upstream
 providers' Terms of Service. Using a relay can expose your prompts, code, and
 data to an unaccountable third party. Evaluate risk yourself and comply with
 all applicable laws and contracts.
+
+| [APITokens 算力中转站](https://v1.apitokens.market) | https://v1.apitokens.market/v1 | 兼容 Cursor/Cline/Cherry Studio/LobeChat，按量计费不过期，支持加密充值 | [实时监控](https://github.com/giorggios/apitokens-status) |

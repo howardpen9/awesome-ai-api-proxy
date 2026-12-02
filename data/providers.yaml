@@ -317,9 +317,9 @@ comparison_tools:
     last_verified: "2026-05-26"
     verified_by: maintainer
     notes:
-      en: "Price wall across OpenAI / Reverse / Claude / DeepSeek for ~40 stations."
-      zh-TW: "約 40 家站點的 OpenAI / 逆向 / Claude / DeepSeek 報價牆。"
-      zh-CN: "约 40 家站点的 OpenAI / 逆向 / Claude / DeepSeek 报价墙。"
+      en: "Live liveness & 3h auto-pricing monitor for 400+ relays (OpenAI/Claude/Gemini/DeepSeek), 38-model online purity verifier (/detect/), plus unauthenticated CC-BY-4.0 CORS JSON (/data/benchmark-summary.json), RSS (/feed.xml), and daily GitHub snapshot (yiios/ai-api-relay-benchmark)."
+      zh-TW: "400+ 中轉站的即時可用性與 3 小時自動報價監控（OpenAI/Claude/Gemini/DeepSeek），附 38 模型線上驗真（/detect/）、免驗證 CC-BY-4.0 CORS JSON（/data/benchmark-summary.json）、RSS（/feed.xml）與每日 GitHub 快照。"
+      zh-CN: "400+ 中转站的实时可用性与 3 小时自动报价监控（OpenAI/Claude/Gemini/DeepSeek），附 38 模型在线验真（/detect/）、免鉴权 CC-BY-4.0 CORS JSON（/data/benchmark-summary.json）、RSS（/feed.xml）与每日 GitHub 快照。"
 
   - name: awesome-ai-proxy (mn-api, unmaintained)
     url: https://github.com/mn-api/awesome-ai-proxy
@@ -369,6 +369,19 @@ comparison_tools:
       en: "Public relay snapshot with 24h availability, time-to-first-token, and listed price, plus a degradation-monitor page for identity-probe agreement, token stats, and model-fingerprint fields. Ordering follows the site's rules, including partner tier and editorial adjustments; some data are labeled display samples."
       zh-TW: "公開中轉站快照，含近 24 小時可用率、首字延遲與標價；另有降智監控頁，展示身份探針一致率、Token 與模型指紋。排序沿用站內規則，含合作檔位與運營加分；部分數據為展示樣本，頁面上有標註。"
       zh-CN: "公开中转站快照，含近 24 小时可用率、首字延迟与标价；另有降智监控页，展示身份探针一致率、Token 与模型指纹。排序沿用站内规则，含合作档位与运营加分；部分数据为展示样本，页面上有标注。"
+
+  # Author self-submission (CLI & Agent Skill, not a relay station).
+  - name: llm-api-purity-check (CLI)
+    url: https://github.com/yiios/llm-api-purity-check
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Zero-dependency MIT Node 18+ CLI & Agent Skill (local-only, zero key upload): audits OpenAI/Anthropic relays for hidden prompt injection, two-round real Prompt Caching hit rate, 38-model 1-355 numerical fingerprinting, and Anthropic Thinking signature roundtrip."
+      zh-TW: "零依賴 MIT Node 18+ CLI 與 Agent Skill（純本機直測、不傳 Key）：檢測 OpenAI/Anthropic 中轉站的暗中提示詞注入、雙輪真實 Prompt Caching 命中率、38 模型 1-355 數字指紋與 Anthropic Thinking 簽名往返。"
+      zh-CN: "零依赖 MIT Node 18+ CLI 与 Agent Skill（纯本机直测、不传 Key）：检测 OpenAI/Anthropic 中转站的暗中提示词注入、双轮真实 Prompt Caching 命中率、38 模型 1-355 数字指纹与 Anthropic Thinking 签名往返。"
 
 # ---------------------------------------------------------------------------
 # Global gateways / aggregators (海外對比方案)

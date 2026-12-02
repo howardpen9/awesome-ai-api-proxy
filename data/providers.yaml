@@ -306,6 +306,26 @@ china_relays:
       zh-TW: "OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
+  - name: 蓝博API (Lanbuff)
+    url: https://lanbuff.app
+    type: mixed
+    status: unverified
+    verified_by: community
+    risk_flags: [operator_submitted]
+    models: [openai, anthropic, gemini, deepseek, qwen, kling]
+    model_count: 405
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    notes:
+      en: "OpenAI/Anthropic/Gemini-compatible relay with 405 models; public pricing JSON at /api/pricing."
+      zh-CN: "OpenAI/Anthropic/Gemini 兼容中转，405 个模型；公开定价接口 /api/pricing。"
+    pricing:
+      pricing_url: https://lanbuff.app/pricing
+      api_url: https://lanbuff.app/api/pricing
+      fetcher: lanbuff
+      pricing_currency: USD
+
 # ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------

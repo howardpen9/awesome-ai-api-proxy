@@ -68,7 +68,26 @@ canonical_models:
       - deepseek-ai/deepseek-r1-0528
       - deepseek/deepseek-r1
 
+  - canonical: mistral-small-4
+    family: mistral
+    tier: 1
+    task: text
+    aliases:
+      - mistral-small-4
+      - mistral-small-2603
+      - mistralai/mistral-small-2603
+
   # ---------- Tier 2: main-line daily driver (agent, coding) ----------
+  - canonical: mistral-large-4
+    family: mistral
+    tier: 2
+    task: text
+    aliases:
+      - mistral-large-4
+      - mistral-large-4-0
+      - mistralai/mistral-large-4
+      - mistralai/mistral-large-4-0
+
   - canonical: claude-sonnet-4.6
     family: claude
     tier: 2

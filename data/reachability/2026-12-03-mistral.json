@@ -1,0 +1,1672 @@
+{
+ "schema_version": 1,
+ "description": "Unauthenticated reachability snapshot for the official Mistral API and relays that list Mistral models, from Globalping (https://globalping.io) public probes in CN/HK/TW/SEA. No API keys were sent; HTTP 401 from api.mistral.ai means TLS + HTTP reached Mistral's edge. A single snapshot: probes are volunteer-hosted and may sit in data centres, so results are indicative, not an availability SLA.",
+ "method": "globalping-http-head / globalping-dns-a",
+ "measurements": [
+  {
+   "target": "api.mistral.ai",
+   "type": "http-head",
+   "path": "/v1/models",
+   "measurement_id": "2gCL6elPmttdVrp7U00021c9e",
+   "source_url": "https://api.globalping.io/v1/measurements/2gCL6elPmttdVrp7U00021c9e",
+   "captured_at": "2026-12-03T01:10:33.921Z",
+   "probes": [
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "185.45.6.103",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shenzhen",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "199.59.149.201",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 9929,
+     "network": "CHINA UNICOM Industrial Internet Backbone",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "128.242.245.180",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Nanjing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "157.240.10.41",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 67,
+     "resolved_address": "98.159.108.58",
+     "error": "connect ECONNREFUSED 98.159.108.58:443"
+    },
+    {
+     "country": "CN",
+     "city": "Guangzhou",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "108.160.169.175",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Wuhan",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "157.240.13.8",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Changsha",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "128.242.240.180",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shiyan",
+     "asn": 146817,
+     "network": "Hubei Feixun Network",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "174.37.243.85",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 17621,
+     "network": "China Unicom Shanghai network",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "104.244.46.185",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 43969,
+     "network": "Prinode",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 229,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 133752,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 225,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 61112,
+     "network": "AkileCloud Network",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 240,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 318,
+     "resolved_address": "104.16.0.204"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 311,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "TW",
+     "city": "Tainan",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 315,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 38136,
+     "network": "Akari Networks",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 291,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 17809,
+     "network": "VEE TIME",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 262,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 59253,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 212,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 8888,
+     "network": "xTom",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 214,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 16276,
+     "network": "OVH",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 227,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 31898,
+     "network": "Oracle",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 214,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 135598,
+     "network": "SIBERFY",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 278,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "MY",
+     "city": "Cyberjaya",
+     "asn": 219206,
+     "network": "BRANDON MAXWELL LOOI",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 304,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "MY",
+     "city": "Kuala Lumpur",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 694,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "MY",
+     "city": "Kuching",
+     "asn": 45352,
+     "network": "IP ServerOne Solutions",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 230,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "TH",
+     "city": "Bangkok",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 250,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "TH",
+     "city": "Nakhon Ratchasima",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 313,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "TH",
+     "city": "Chiang Mai",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 305,
+     "resolved_address": "172.66.2.203"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 135932,
+     "network": "Viet Storage Technology",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 359,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "VN",
+     "city": "Hanoi",
+     "asn": 63734,
+     "network": "365 Online technology",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 328,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 151911,
+     "network": "VERICHAINS",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 293,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "ID",
+     "city": "Jakarta",
+     "asn": 138115,
+     "network": "Deneva",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 258,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "ID",
+     "city": "Garut",
+     "asn": 154729,
+     "network": "Arkanova Cipta Inovasi",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 234,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "ID",
+     "city": "Denpasar",
+     "asn": 17451,
+     "network": "BIZNET NETWORKS",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 381,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "PH",
+     "city": "Quezon City",
+     "asn": 9299,
+     "network": "Philippine Long Distance Telephone",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 1490,
+     "resolved_address": "162.159.142.207"
+    },
+    {
+     "country": "PH",
+     "city": "Manila",
+     "asn": 136907,
+     "network": "HUAWEI CLOUDS",
+     "status": "finished",
+     "http_status": 401,
+     "total_ms": 833,
+     "resolved_address": "172.66.2.203"
+    }
+   ]
+  },
+  {
+   "target": "docs.mistral.ai",
+   "type": "http-head",
+   "path": "/inference/pricing",
+   "measurement_id": "2xXybcr6C3c3usFFw00021c9e",
+   "source_url": "https://api.globalping.io/v1/measurements/2xXybcr6C3c3usFFw00021c9e",
+   "captured_at": "2026-12-03T01:10:50.160Z",
+   "probes": [
+    {
+     "country": "CN",
+     "city": "Changsha",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "108.160.166.42",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 137718,
+     "network": "Beijing Volcano Engine Technology",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "108.160.170.26",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 17621,
+     "network": "China Unicom Shanghai network",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "31.13.88.169",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shenzhen",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 14932,
+     "resolved_address": "104.244.43.104",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Shiyan",
+     "asn": 146817,
+     "network": "Hubei Feixun Network",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "199.96.62.41",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 375,
+     "resolved_address": "52.74.6.109",
+     "error": "read ECONNRESET"
+    },
+    {
+     "country": "CN",
+     "city": "Guangzhou",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "202.160.129.164",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Nanjing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 14999,
+     "resolved_address": "108.160.170.39",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Wuhan",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "104.244.46.21",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15000,
+     "resolved_address": "31.13.95.169",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 45102,
+     "network": "Alibaba (US) Technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 173,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 43969,
+     "network": "Prinode",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 603,
+     "resolved_address": "98.84.224.111"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 133752,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 156,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 208,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 221,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TW",
+     "city": "Tainan",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 282,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 17809,
+     "network": "VEE TIME",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 565,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 38136,
+     "network": "Akari Networks",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 203,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 59253,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 40,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 31898,
+     "network": "Oracle",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 45,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 16276,
+     "network": "OVH",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 452,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 8888,
+     "network": "xTom",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 50,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 63949,
+     "network": "Akamai Connected Cloud",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 193,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "MY",
+     "city": "Cyberjaya",
+     "asn": 219206,
+     "network": "BRANDON MAXWELL LOOI",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 100,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "MY",
+     "city": "Kuala Lumpur",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 88,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "MY",
+     "city": "Kota Kinabalu",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 158,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "TH",
+     "city": "Bangkok",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 223,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "TH",
+     "city": "Chiang Mai",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 501,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "TH",
+     "city": "Chon Buri",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 544,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "VN",
+     "city": "Hanoi",
+     "asn": 63734,
+     "network": "365 Online technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 183,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 135932,
+     "network": "Viet Storage Technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 521,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 45899,
+     "network": "VNPT",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 277,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "ID",
+     "city": "Jakarta",
+     "asn": 150249,
+     "network": "Atharva Telematika Persada",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 96,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "ID",
+     "city": "Denpasar",
+     "asn": 17451,
+     "network": "BIZNET NETWORKS",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 191,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "ID",
+     "city": "Cikarang",
+     "asn": 59134,
+     "network": "Datacomm Diangraha",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 496,
+     "resolved_address": "52.74.6.109"
+    },
+    {
+     "country": "PH",
+     "city": "Manila",
+     "asn": 136907,
+     "network": "HUAWEI CLOUDS",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 298,
+     "resolved_address": "13.215.239.219"
+    },
+    {
+     "country": "PH",
+     "city": "Angeles City",
+     "asn": 140599,
+     "network": "COMFAC",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 669,
+     "resolved_address": "13.215.239.219"
+    }
+   ]
+  },
+  {
+   "target": "openrouter.ai",
+   "type": "http-head",
+   "path": "/api/v1/models",
+   "measurement_id": "2on3CjIusVztkjr2500021c9f",
+   "source_url": "https://api.globalping.io/v1/measurements/2on3CjIusVztkjr2500021c9f",
+   "captured_at": "2026-12-03T01:11:06.376Z",
+   "probes": [
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 584,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 9929,
+     "network": "CHINA UNICOM Industrial Internet Backbone",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 595,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "CN",
+     "city": "Changsha",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 656,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "CN",
+     "city": "Nanjing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 957,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 137718,
+     "network": "Beijing Volcano Engine Technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 840,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "CN",
+     "city": "Guangzhou",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 3956,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "CN",
+     "city": "Shenzhen",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 965,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "CN",
+     "city": "Wuhan",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 621,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "CN",
+     "city": "Shiyan",
+     "asn": 146817,
+     "network": "Hubei Feixun Network",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 960,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 17621,
+     "network": "China Unicom Shanghai network",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 579,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 45102,
+     "network": "Alibaba (US) Technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 33,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 133752,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 24,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 61112,
+     "network": "AkileCloud Network",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 24,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 36,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 38,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "TW",
+     "city": "Tainan",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 73,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 396982,
+     "network": "Google",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 27,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 17809,
+     "network": "VEE TIME",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 32,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 59253,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 33,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 31898,
+     "network": "Oracle",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 21,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 16276,
+     "network": "OVH",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 27,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 8888,
+     "network": "xTom",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 26,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 152900,
+     "network": "Onidel",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 37,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "MY",
+     "city": "Cyberjaya",
+     "asn": 219206,
+     "network": "BRANDON MAXWELL LOOI",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 76,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "MY",
+     "city": "Kuala Lumpur",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 160,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "MY",
+     "city": "Kuching",
+     "asn": 45352,
+     "network": "IP ServerOne Solutions",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 28,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "TH",
+     "city": "Bangkok",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 74,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "TH",
+     "city": "Nakhon Ratchasima",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 65,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "TH",
+     "city": "Chiang Mai",
+     "asn": 138524,
+     "network": "ADVANCED WIRELESS NETWORK COMPANY",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 113,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 135932,
+     "network": "Viet Storage Technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 185,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "VN",
+     "city": "Hanoi",
+     "asn": 63734,
+     "network": "365 Online technology",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 108,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 45899,
+     "network": "VNPT",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 241,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "ID",
+     "city": "Jakarta",
+     "asn": 58381,
+     "network": "Wow Internet Indonesia",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 29,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "ID",
+     "city": "Pati",
+     "asn": 64300,
+     "network": "JARINGANKU SARANA NUSANTARA",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 70,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "ID",
+     "city": "Denpasar",
+     "asn": 45287,
+     "network": "Varnion Technology Semesta",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 111,
+     "resolved_address": "104.18.3.115"
+    },
+    {
+     "country": "PH",
+     "city": "Angeles City",
+     "asn": 140599,
+     "network": "COMFAC",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 532,
+     "resolved_address": "104.18.2.115"
+    },
+    {
+     "country": "PH",
+     "city": "Manila",
+     "asn": 136907,
+     "network": "HUAWEI CLOUDS",
+     "status": "finished",
+     "http_status": 200,
+     "total_ms": 387,
+     "resolved_address": "104.18.2.115"
+    }
+   ]
+  },
+  {
+   "target": "api.unorouter.ai",
+   "type": "http-head",
+   "path": "/api/status",
+   "measurement_id": "2No0TAuZ7dB23w6yk00021c9f",
+   "source_url": "https://api.globalping.io/v1/measurements/2No0TAuZ7dB23w6yk00021c9f",
+   "captured_at": "2026-12-03T01:11:12.508Z",
+   "probes": [
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 1601,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 9929,
+     "network": "CHINA UNICOM Industrial Internet Backbone",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 650,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "CN",
+     "city": "Shenzhen",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 1164,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "CN",
+     "city": "Wuhan",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 1205,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 1612,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "CN",
+     "city": "Nanjing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 1062,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "CN",
+     "city": "Guangzhou",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 912,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "CN",
+     "city": "Shiyan",
+     "asn": 146817,
+     "network": "Hubei Feixun Network",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 2766,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "CN",
+     "city": "Changsha",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 949,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 950,
+     "resolved_address": "172.64.80.1"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 61112,
+     "network": "AkileCloud Network",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 55,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 133752,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 33,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "HK",
+     "city": "Hong Kong",
+     "asn": 43969,
+     "network": "Prinode",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 43,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 567,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 538,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TW",
+     "city": "Tainan",
+     "asn": 3462,
+     "network": "Data Communication Business Group",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 558,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TW",
+     "city": "Taipei",
+     "asn": 9678,
+     "network": "HostingInside",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 77,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TW",
+     "city": "Taichung",
+     "asn": 17809,
+     "network": "VEE TIME",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 95,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 59253,
+     "network": "LeaseWeb",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 42,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 31898,
+     "network": "Oracle",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 43,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 16276,
+     "network": "OVH",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 111,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 8888,
+     "network": "xTom",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 55,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "SG",
+     "city": "Singapore",
+     "asn": 14061,
+     "network": "DigitalOcean",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 32,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "MY",
+     "city": "Kuala Lumpur",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 119,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "MY",
+     "city": "Cyberjaya",
+     "asn": 219206,
+     "network": "BRANDON MAXWELL LOOI",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 90,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "MY",
+     "city": "Kota Kinabalu",
+     "asn": 4788,
+     "network": "TM TECHNOLOGY SERVICES",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 32,
+     "resolved_address": null,
+     "error": "Private IP ranges are not allowed."
+    },
+    {
+     "country": "TH",
+     "city": "Bangkok",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 78,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TH",
+     "city": "Chiang Mai",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 389,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "TH",
+     "city": "Chon Buri",
+     "asn": 133481,
+     "network": "AIS Fibre",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 242,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "VN",
+     "city": "Ho Chi Minh City",
+     "asn": 135932,
+     "network": "Viet Storage Technology",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 221,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "VN",
+     "city": "Hanoi",
+     "asn": 63734,
+     "network": "365 Online technology",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 253,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "VN",
+     "city": "Hanoi",
+     "asn": 151942,
+     "network": "PHAN HUU BAO DIGITAL TECHNOLOGY SOLUTIONS COMPANY",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 263,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "ID",
+     "city": "Pati",
+     "asn": 64300,
+     "network": "JARINGANKU SARANA NUSANTARA",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 15001,
+     "resolved_address": "104.21.40.142",
+     "error": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "country": "ID",
+     "city": "Jakarta",
+     "asn": 150249,
+     "network": "Atharva Telematika Persada",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 115,
+     "resolved_address": "104.21.40.142"
+    },
+    {
+     "country": "ID",
+     "city": "Yogyakarta",
+     "asn": 55666,
+     "network": "Media Sarana Data",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 6000,
+     "resolved_address": null,
+     "error": "The measurement timed out during DNS resolution."
+    },
+    {
+     "country": "PH",
+     "city": "Manila",
+     "asn": 136907,
+     "network": "HUAWEI CLOUDS",
+     "status": "finished",
+     "http_status": 301,
+     "total_ms": 276,
+     "resolved_address": "172.67.152.216"
+    },
+    {
+     "country": "PH",
+     "city": "Angeles City",
+     "asn": 140599,
+     "network": "COMFAC",
+     "status": "failed",
+     "http_status": null,
+     "total_ms": 962,
+     "resolved_address": "162.159.36.12",
+     "error": "C04C7D9E237F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 8"
+    }
+   ]
+  },
+  {
+   "target": "api.mistral.ai",
+   "type": "dns-A",
+   "path": null,
+   "measurement_id": "2BtJks4fOs6HIAHTS00021c9f",
+   "source_url": "https://api.globalping.io/v1/measurements/2BtJks4fOs6HIAHTS00021c9f",
+   "captured_at": "2026-12-03T01:11:38.757Z",
+   "probes": [
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 9929,
+     "network": "CHINA UNICOM Industrial Internet Backbone",
+     "status": "finished",
+     "answers": [
+      "104.244.46.185"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 37963,
+     "network": "Hangzhou Alibaba Advertising",
+     "status": "finished",
+     "answers": [
+      "157.240.15.8"
+     ],
+     "resolver": "223.5.5.5"
+    },
+    {
+     "country": "CN",
+     "city": "Changsha",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "answers": [
+      "104.23.124.189"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Beijing",
+     "asn": 137718,
+     "network": "Beijing Volcano Engine Technology",
+     "status": "finished",
+     "answers": [
+      "52.175.9.80"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Nanjing",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "answers": [
+      "199.59.148.201"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Wuhan",
+     "asn": 4837,
+     "network": "CHINA UNICOM China169 Backbone",
+     "status": "finished",
+     "answers": [
+      "157.240.13.8"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Guangzhou",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "answers": [
+      "199.96.58.15"
+     ],
+     "resolver": "183.60.83.19"
+    },
+    {
+     "country": "CN",
+     "city": "Shiyan",
+     "asn": 146817,
+     "network": "Hubei Feixun Network",
+     "status": "finished",
+     "answers": [
+      "31.13.106.4"
+     ],
+     "resolver": "180.184.1.1"
+    },
+    {
+     "country": "CN",
+     "city": "Shanghai",
+     "asn": 17621,
+     "network": "China Unicom Shanghai network",
+     "status": "finished",
+     "answers": [
+      "162.159.142.207",
+      "172.66.2.203"
+     ],
+     "resolver": "private"
+    },
+    {
+     "country": "CN",
+     "city": "Chengdu",
+     "asn": 45090,
+     "network": "Shenzhen Tencent Computer Systems Company",
+     "status": "finished",
+     "answers": [
+      "162.125.80.5"
+     ],
+     "resolver": "private"
+    }
+   ]
+  }
+ ]
+}

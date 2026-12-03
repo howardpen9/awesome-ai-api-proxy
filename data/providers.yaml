@@ -392,6 +392,20 @@ comparison_tools:
       en: "Community-submitted; claims 50+ models incl. OpenAI/Anthropic/Google/DeepSeek/xAI."
       zh-TW: "社群投稿；宣稱 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
       zh-CN: "社区投稿；宣称 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
+
+  # Landed from PR (robbinsz). Operator self-submission.
+  - name: GPTGo
+    url: https://gptgo.cc
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Open-source aggregator tracking public multipliers and top-up ratios of 2,900+ relays with hourly refresh; includes availability monitoring and a 128K needle self-test. Repo: github.com/robbinsz/gptgo."
+      zh-TW: "開源聚合工具，追蹤 2,900+ 中繼站的公開倍率與充值比例（每小時更新），附可用性監測與 128K 埋針自測。程式碼：github.com/robbinsz/gptgo。"
+      zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
+
 global_gateways:
   - name: OpenRouter
     url: https://openrouter.ai

@@ -7,10 +7,12 @@ operator statements are marked **(claimed)**.
 
 Machine-readable sources for this page:
 
-- Prices: [`data/snapshots/2026-12-03/`](../data/snapshots/2026-12-03/) and
-  [`data/prices.latest.json`](../data/prices.latest.json). Mistral's own list
-  prices come from the new `mistral` fetcher
-  ([`fetchers/mistral.py`](../fetchers/mistral.py)).
+- Official Mistral list prices: [`data/snapshots/2026-12-03/mistral.json`](../data/snapshots/2026-12-03/mistral.json),
+  from the `mistral` fetcher ([`fetchers/mistral.py`](../fetchers/mistral.py)).
+  That directory contains only this snapshot. Relay rows below are cited on
+  each line (`source_url`, `captured_at`, `method`) and are not copied into
+  [`data/prices.latest.json`](../data/prices.latest.json). That file is still
+  the 2026-10-22 catalogue.
 - Reachability: [`data/reachability/2026-12-03-mistral.json`](../data/reachability/2026-12-03-mistral.json),
   with one record per probe and the Globalping measurement IDs.
 
@@ -209,11 +211,16 @@ on TCP.
 ## Reproduce
 
 ```bash
-pip install -e ".[charts]"
-python -m scripts.scrape          # all fetchers, including `mistral`
-python -m scripts.build_prices
+pip install -e ".[dev]"
 python -m scripts.validate
+pytest tests/test_mistral_fetcher.py
 ```
+
+Do not run `python -m scripts.build_prices` while
+`data/snapshots/2026-12-03/` contains only `mistral.json`. That command
+rebuilds `prices.latest` from the newest snapshot day and would replace the
+2026-10-22 catalogue with the Mistral rows alone. A full price refresh is a
+separate change.
 
 To repeat the reachability probe, POST to
 `https://api.globalping.io/v1/measurements` with

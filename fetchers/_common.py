@@ -24,7 +24,7 @@ Unit = Literal[
     "per_request",
 ]
 
-ChannelType = Literal["official-relay", "mixed", "reverse", "aggregator", "gateway-oss", "unknown"]
+ChannelType = Literal["official", "official-relay", "mixed", "reverse", "aggregator", "gateway-oss", "unknown"]
 Method = Literal["json-api", "dom", "playwright", "manual"]
 Confidence = Literal["high", "medium", "low"]
 

@@ -47,6 +47,7 @@ the canonical record with full provenance in one call.
 - Weekly snapshots (browsable): https://github.com/howardpen9/awesome-ai-api-proxy/tree/main/data/snapshots
 - Schema definition: https://raw.githubusercontent.com/howardpen9/awesome-ai-api-proxy/main/data/schema.md
 - Time-series summary (JSONL, one line per week): https://raw.githubusercontent.com/howardpen9/awesome-ai-api-proxy/main/data/prices.history.jsonl
+- Mistral official API vs China / Taiwan / SEA relays (prices + reachability, 2026-12-03): https://raw.githubusercontent.com/howardpen9/awesome-ai-api-proxy/main/docs/mistral-official-vs-relays.md
 
 ## Citation
 

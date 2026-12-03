@@ -40,7 +40,8 @@ def _ratio_for_model(
 
     `per_enable_group` prices each model at its own access group. BetterToken
     publishes one enable_group per model (Claude 0.68, MiniMax 0.58, Gemini 1,
-    …). A flat ratio of 1 records the undiscounted list price.
+    …). A flat ratio of 1 records the undiscounted list price. Models in more
+    than one known group also keep ratio 1 — that is not any group's price.
     """
     if not per_enable_group:
         if group is not None:
@@ -55,6 +56,41 @@ def _ratio_for_model(
     return 1.0
 
 
+def _ratios_to_apply(
+    model: dict,
+    group_ratios: dict,
+    *,
+    group: str | None,
+    groups: list[str] | None,
+    per_enable_group: bool,
+    uniform_ratio: float,
+) -> list[tuple[str | None, float]]:
+    """Return `(note_group, ratio)` pairs. `note_group` is set only for an explicit group list.
+
+    An explicit `groups` list records each named group the model is actually
+    enabled in, using that group's ratio. Groups missing from `enable_groups`
+    or from `group_ratio` are skipped — ratio 1 is not substituted.
+    """
+    if groups:
+        enabled = set(model.get("enable_groups") or [])
+        applied: list[tuple[str | None, float]] = []
+        for name in groups:
+            if name in enabled and name in group_ratios:
+                applied.append((name, float(group_ratios[name])))
+        return applied
+
+    ratio = _ratio_for_model(
+        model,
+        group_ratios,
+        group=group,
+        per_enable_group=per_enable_group,
+        uniform_ratio=uniform_ratio,
+    )
+    if ratio is None:
+        return []
+    return [(None, ratio)]
+
+
 def fetch_new_api(
     provider_id: str,
     provider_name: str,
@@ -63,6 +99,7 @@ def fetch_new_api(
     channel_type: str = "mixed",
     group: str | None = "default",
     per_enable_group: bool = False,
+    groups: list[str] | None = None,
 ) -> FetchResult:
     """Fetch + normalize a new-api fork's /api/pricing response.
 
@@ -80,6 +117,10 @@ def fetch_new_api(
         per_enable_group: when True, skip the single-group filter and multiply
             each model by the ratio of its sole `enable_groups` entry. Models
             in zero or several known groups keep ratio 1.
+        groups: record one price set per named group that is both in
+            `enable_groups` and `group_ratio`. Use this when every model is in
+            several published groups (`per_enable_group` would otherwise store
+            ratio 1). Each record's `notes` is `group <name>`.
     """
     with http_client() as c:
         r = c.get(pricing_api_url)
@@ -101,49 +142,26 @@ def fetch_new_api(
         name = m.get("model_name")
         if not name:
             continue
-        group_ratio = _ratio_for_model(
+        applied = _ratios_to_apply(
             m,
             group_ratios,
             group=group,
+            groups=groups,
             per_enable_group=per_enable_group,
             uniform_ratio=uniform_ratio,
         )
-        if group_ratio is None:
-            continue
-
-        quota_type = m.get("quota_type", QUOTA_TYPE_PER_TOKEN)
-        if quota_type == QUOTA_TYPE_PER_TOKEN:
-            ratio = m.get("model_ratio")
-            comp_ratio = m.get("completion_ratio")
-            if ratio is None or float(ratio) <= 0:
-                continue
-            input_price = float(ratio) * NEW_API_BASE_USD_PER_1M * group_ratio
-            records.append(
-                _rec(
-                    provider_id, provider_name, public_pricing_url, channel_type,
-                    name, "per_1m_input_tokens", input_price,
-                )
-            )
-            if comp_ratio is not None and float(comp_ratio) > 0:
-                output_price = (
-                    float(ratio) * float(comp_ratio) * NEW_API_BASE_USD_PER_1M * group_ratio
-                )
-                records.append(
-                    _rec(
-                        provider_id, provider_name, public_pricing_url, channel_type,
-                        name, "per_1m_output_tokens", output_price,
-                    )
-                )
-        elif quota_type == QUOTA_TYPE_PER_CALL:
-            price = m.get("model_price")
-            if price is None or float(price) <= 0:
-                continue
-            unit = _per_call_unit(name)
-            records.append(
-                _rec(
-                    provider_id, provider_name, public_pricing_url, channel_type,
-                    name, unit, float(price) * group_ratio,
-                )
+        for group_name, group_ratio in applied:
+            note = f"group {group_name}" if group_name else None
+            _append_model_records(
+                records,
+                m,
+                name=name,
+                provider_id=provider_id,
+                provider_name=provider_name,
+                public_pricing_url=public_pricing_url,
+                channel_type=channel_type,
+                group_ratio=group_ratio,
+                notes=note,
             )
 
     return FetchResult(
@@ -151,6 +169,54 @@ def fetch_new_api(
         records=records,
         raw_model_count=len(models),
     )
+
+
+def _append_model_records(
+    records: list[PriceRecord],
+    model: dict,
+    *,
+    name: str,
+    provider_id: str,
+    provider_name: str,
+    public_pricing_url: str,
+    channel_type: str,
+    group_ratio: float,
+    notes: str | None,
+) -> None:
+    quota_type = model.get("quota_type", QUOTA_TYPE_PER_TOKEN)
+    if quota_type == QUOTA_TYPE_PER_TOKEN:
+        ratio = model.get("model_ratio")
+        comp_ratio = model.get("completion_ratio")
+        if ratio is None or float(ratio) <= 0:
+            return
+        input_price = float(ratio) * NEW_API_BASE_USD_PER_1M * group_ratio
+        records.append(
+            _rec(
+                provider_id, provider_name, public_pricing_url, channel_type,
+                name, "per_1m_input_tokens", input_price, notes,
+            )
+        )
+        if comp_ratio is not None and float(comp_ratio) > 0:
+            output_price = (
+                float(ratio) * float(comp_ratio) * NEW_API_BASE_USD_PER_1M * group_ratio
+            )
+            records.append(
+                _rec(
+                    provider_id, provider_name, public_pricing_url, channel_type,
+                    name, "per_1m_output_tokens", output_price, notes,
+                )
+            )
+    elif quota_type == QUOTA_TYPE_PER_CALL:
+        price = model.get("model_price")
+        if price is None or float(price) <= 0:
+            return
+        unit = _per_call_unit(name)
+        records.append(
+            _rec(
+                provider_id, provider_name, public_pricing_url, channel_type,
+                name, unit, float(price) * group_ratio, notes,
+            )
+        )
 
 
 def _per_call_unit(model_name: str) -> str:
@@ -164,7 +230,7 @@ def _per_call_unit(model_name: str) -> str:
 
 def _rec(
     provider_id: str, provider_name: str, source_url: str, channel_type: str,
-    model_id: str, unit: str, price: float,
+    model_id: str, unit: str, price: float, notes: str | None = None,
 ) -> PriceRecord:
     return PriceRecord(
         provider_id=provider_id,
@@ -175,4 +241,5 @@ def _rec(
         price_usd=price,
         source_url=source_url,
         method="json-api",
+        notes=notes,
     )

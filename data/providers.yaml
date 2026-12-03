@@ -205,7 +205,7 @@ china_relays:
     supports_tools: unknown
     risk_flags: [operator_submitted]
     pricing:
-      pricing_url: https://teamorouter.com/pricing
+      pricing_url: https://teamorouter.com/models
       fetcher: teamorouter
       pricing_currency: USD
     notes:
@@ -249,9 +249,9 @@ china_relays:
       fetcher: wappkit
       pricing_currency: USD
     notes:
-      en: "new-api OpenAI-compatible gateway with public /api/pricing; listed groups are Codex/Claude-Code pools (no flat default group)."
-      zh-TW: "new-api OpenAI 相容閘道，公開 `/api/pricing`；分組為 Codex／Claude-Code 號池（無扁平 default 組）。"
-      zh-CN: "new-api OpenAI 兼容网关，公开 `/api/pricing`；分组为 Codex／Claude-Code 号池（无扁平 default 组）。"
+      en: "new-api OpenAI-compatible gateway with public /api/pricing; published models are in Codex-Pro and Codex-Plus (no flat default group)."
+      zh-TW: "new-api OpenAI 相容閘道，公開 `/api/pricing`；已發布模型同時屬於 Codex-Pro 與 Codex-Plus（無扁平 default 組）。"
+      zh-CN: "new-api OpenAI 兼容网关，公开 `/api/pricing`；已发布模型同时属于 Codex-Pro 与 Codex-Plus（无扁平 default 组）。"
 
   # Landed from PR #127 (codefarmer4GDP) / issue #84. Public pages describe a
   # supplier-node marketplace, not a mixed official relay. Payment methods are
@@ -449,9 +449,9 @@ global_gateways:
       fetcher: atlascloud
       pricing_currency: USD
     notes:
-      en: "Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). Public OpenAI-compatible /v1/models endpoint exposes per-token pricing including cache-read."
-      zh-TW: "多模態聚合平台；影像/影片模型多（Grok Imagine、Kling、ByteDance、Vidu）。公開 OpenAI 相容 `/v1/models` 含 cache-read 計價。"
-      zh-CN: "多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。公开 OpenAI 兼容 `/v1/models` 含 cache-read 计价。"
+      en: "Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). On 2026-12-03, GET /v1/models returned 401 without a key, so the price table carries the 2026-10-22 snapshot forward instead of dropping those rows."
+      zh-TW: "多模態聚合平台；影像/影片模型多（Grok Imagine、Kling、ByteDance、Vidu）。2026-12-03 無金鑰請求 /v1/models 回 401，價格表保留 2026-10-22 快照，而不是刪掉這些列。"
+      zh-CN: "多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。2026-12-03 无密钥请求 /v1/models 返回 401，价格表保留 2026-10-22 快照，而不是删掉这些行。"
 
   - name: Relaydance
     url: https://relaydance.com

@@ -806,6 +806,26 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  # Operator self-submission (Worldrouter Payments Inc. / WorldClaw).
+  # Not independently verified: status unverified.
+  - name: WorldRouter
+    url: https://worldrouter.ai
+    type: aggregator
+    status: unverified
+    payment: [card, alipay, wechat, crypto]
+    models: [anthropic, openai, gemini, deepseek, glm, moonshot, minimax]
+    model_count: 69
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI- and Anthropic-compatible gateway (inference-api.worldrouter.ai/v1) for 60+ Western and Chinese models; pay-as-you-go credits (100 credits = $1, $20 min, 0% platform top-up fee) via card, Alipay, WeChat Pay, or USDT/USDC on BNB Smart Chain; operator-stated no prompt/completion storage (metadata-only billing logs)."
+      zh-TW: "相容 OpenAI 與 Anthropic 協定的 API 閘道（inference-api.worldrouter.ai/v1），覆蓋 60+ 款歐美與中國模型；預付按量計費（100 credits = $1，$20 起充，0% 平台儲值費），支援信用卡、支付寶、微信支付與 BNB Chain USDT/USDC；運營方說明不儲存 prompt 與回覆正文，僅記錄計費中繼資料。"
+      zh-CN: "兼容 OpenAI 与 Anthropic 协议的 API 网关（inference-api.worldrouter.ai/v1），覆盖 60+ 款欧美与国产模型；预付按量计费（100 credits = $1，$20 起充，0% 平台充值费），支持银行卡、支付宝、微信支付与 BNB Chain USDT/USDC；运营方说明不存储 prompt 与回复正文，仅记录计费元数据。"
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

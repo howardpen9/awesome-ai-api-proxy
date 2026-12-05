@@ -663,6 +663,25 @@ global_gateways:
       zh-TW: "OpenAI 相容 ChatGPT API 中轉（`api.ai-router.dev/v1`）；控制台金鑰與用量追蹤、日／週套餐；英／中／俄／波斯語頁面。"
       zh-CN: "OpenAI 兼容 ChatGPT API 中转（`api.ai-router.dev/v1`）；控制台密钥与用量追踪、日／周套餐；英／中／俄／波斯语页面。"
 
+
+  # Operator-submitted (TokenDesk). Channels labelled Official relay on public /pricing.
+  - name: TokenDesk
+    url: https://tokendesk.vercel.app
+    type: official-relay
+    status: unverified
+    payment: [crypto, enterprise-invoice]
+    models: [openai, anthropic, gemini, deepseek, moonshot, zhipu, qwen]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Prepaid official-relay supplier for GPT (Azure OpenAI / OpenAI), Claude (AWS Bedrock) and Gemini (Google Cloud), plus Chinese models; USDT and corporate bank transfer; public channel pricing at /pricing."
+      zh-CN: "预付费官方中转：GPT（Azure OpenAI / OpenAI）、Claude（AWS Bedrock）、Gemini（Google Cloud），并列出部分国产模型；USDT 与对公转账；公开按通道定价见 /pricing。"
+      zh-TW: "預付費官方中轉：GPT（Azure OpenAI / OpenAI）、Claude（AWS Bedrock）、Gemini（Google Cloud），並列出部分國產模型；USDT 與對公轉帳；公開按通道定價見 /pricing。"
+
   # Landed from issue #26 (ryisegg).
   - name: Tokens Forge
     url: https://tokens-forge.com

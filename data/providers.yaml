@@ -806,6 +806,31 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  # Self-submitted by the operator (MartLLM, Inc., Delaware). Not independently
+  # verified: status unverified. Public /v1/models with per-token pricing.
+  - name: MartLLM
+    url: https://martllm.com
+    type: aggregator
+    status: unverified
+    payment: [card, paypal]
+    models: [openai, anthropic, google, deepseek, zhipu, qwen, moonshot]
+    model_count: 629
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    pricing:
+      pricing_url: https://martllm.com/models
+      api_url: https://api.martllm.com/v1/models
+      fetcher: martllm
+      pricing_currency: USD
+    notes:
+      en: "OpenAI- and Anthropic-compatible (/v1/messages) marketplace API where each request is served by a third-party provider and billed what that provider charged; prepaid from $5 by card or PayPal; public /v1/models with per-token pricing; formerly UberLLM."
+      zh-TW: "相容 OpenAI 與 Anthropic（/v1/messages）的模型市集 API，每個請求由第三方供應商執行並按其實際收費計價；預付最低 5 美元，信用卡或 PayPal；公開 `/v1/models` 含每 token 價格；原名 UberLLM。"
+      zh-CN: "兼容 OpenAI 与 Anthropic（/v1/messages）的模型市场 API，每个请求由第三方供应商执行并按其实际收费计价；预付最低 5 美元，银行卡或 PayPal；公开 `/v1/models` 含每 token 价格；原名 UberLLM。"
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

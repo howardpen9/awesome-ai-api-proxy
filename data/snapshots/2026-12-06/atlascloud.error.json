@@ -1,0 +1,6 @@
+{
+  "provider_id": "atlascloud",
+  "captured_at": "2026-12-06T09:43:43.340229+00:00",
+  "error_type": "HTTPStatusError",
+  "error_message": "Client error '401 Unauthorized' for url 'https://api.atlascloud.ai/v1/models'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401"
+}

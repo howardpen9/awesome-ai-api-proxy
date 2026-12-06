@@ -103,6 +103,7 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中轉站
 | 🟡 [Wappkit API](https://api.wappkit.com) | mixed | — | unverified · ⚠ 自薦 | new-api OpenAI 相容閘道，公開 `/api/pricing`；分組為 Codex／Claude-Code 號池（無扁平 default 組）。 |
 | 🟡 [TokenDos](https://www.tokendos.com) | aggregator | — | unverified · ⚠ 自薦 | 連接供應節點與呼叫方的 Token 共享市場；提供 OpenAI /v1 與 Anthropic 端點，以及公開查價與可用率頁面。 |
 | 🟡 [DSH API](https://api.dshapi.icu) | mixed | 支付寶/微信 | unverified · ⚠ 自薦, 無主體 | OpenAI 與 Anthropic 雙協議相容閘道；QQ 信箱註冊、支付寶/微信支付、按量計費。 |
+| 🟡 [NiceAI](https://niceai.dev) | mixed | 支付寶/微信 | unverified · ⚠ 自薦 | OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。 |
 <!-- providers:china_relays:end -->
 
 > **收錄 ≠ 推薦。** 收錄是為了記錄市場。打款或傳資料前請先走
@@ -132,6 +133,9 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中轉站
 | 🟡 [XiuRouter](https://router.xiu.ai) | aggregator | — | 託管的按量計費閘道，提供 OpenAI Chat Completions 與 Responses、Anthropic Messages 和 Gemini GenerateContent，並支援受限 API Key 及逐請求用量與費用記錄。 |
 | 🟡 [BetterToken](https://bettertoken.ai) | aggregator | 卡 | OpenAI- and Anthropic-compatible gateway (chat/completions, responses, messages) for Claude, GPT, Gemini, DeepSeek, Kimi, GLM, MiniMax and Qwen; prepaid pay-as-you-go; public pricing JSON at /api/pricing, with each model's access-group ratio applied. |
 | 🟡 [APIClaw](https://apiclaw.biz) | aggregator | 加密貨幣 | OpenAI-compatible gateway routing Anthropic, OpenAI, Gemini, DeepSeek and other providers on one key; paid plans are billed monthly in crypto. |
+| 🟡 [Klinch](https://klinch.app/en/) | aggregator | — | OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified. |
+| 🟡 [Kantro](https://kantro.dev) | mixed | 加密貨幣 | 相容 OpenAI 與 Anthropic 協定的 API 閘道，提供 /v1/chat/completions、/v1/responses 與 /v1/messages 端點，支援預付按量計費、金鑰花費上限與模型白名單。 |
+| 🟡 [AstraPro](https://astrapro.shop) | mixed | 卡 | Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing. |
 <!-- providers:global_gateways:end -->
 
 ## 自架替代方案
@@ -163,6 +167,7 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中轉站
 | 🔴 [awesome-ai-proxy (mn-api, unmaintained)](https://github.com/mn-api/awesome-ai-proxy) | 最早的清單（約 31 家）。**2026 年起已停更** —— 本倉庫延續這項工作。 |
 | 🟡 [China AI Arbitrage](https://www.china-ai-arbitrage.xyz) | 60+ 中國 AI 平台的價格與額度比價、LLM API 中轉站排名、每日更新的免費額度追蹤。 |
 | 🟡 [gateway-price-check (CLI)](https://github.com/happy520ai/gateway-price-check) | 零依賴 CLI：對每個端點發一次免驗證的 GET /v1/models，五檔判定（YES/NO/AUTH/ERR/UNKNOWN）把「沒有公布價格」與「我讀不到」分開；CI 每日量 11 家並歸檔原始讀數。 |
+| 🟡 [Folkbench](https://folkbench.com/arena) | 公開中轉站快照，含近 24 小時可用率、首字延遲與標價；另有降智監控頁，展示身份探針一致率、Token 與模型指紋。排序沿用站內規則，含合作檔位與運營加分；部分數據為展示樣本，頁面上有標註。 |
 | 🟡 [CoderPlan](https://coderplan.ai) | 社群投稿；宣稱 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。 |
 <!-- providers:comparison_tools:end -->
 
@@ -239,9 +244,9 @@ schema 見 [CONTRIBUTING.md](CONTRIBUTING.md)；
 > 機器可讀資料：[`data/prices.latest.json`](data/prices.latest.json)。
 
 <!-- prices:start -->
-_Snapshot date: **2026-10-22**. 3956 price records across 5 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting._
+_Snapshot date: **2026-12-06**. 1886 price records across 4 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting._
 
-#### Six indicator models, six providers, one snapshot
+#### Six indicator models, 4 providers, one snapshot
 
 **Absolute prices — tier ladder (input)** · ▼ marks the cheapest provider per model
 
@@ -259,32 +264,25 @@ _Output-token equivalents and the full-matrix heatmap: [`assets/charts/`](assets
 
 ### Tier 1 — cheapest viable (routine, batch summaries) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `deepseek-v3` | $0.257 | — | — | — | $2.000 |
-| `deepseek-r1` | — | — | — | — | $4.000 |
+| Model | OpenRouter (ref) | Relaydance | UiUiAPI | UnoRouter |
+|---|---|---|---|---|
+| `deepseek-v3` | $0.320 | — | — | — |
 
 ### Tier 2 — daily driver (agent, coding) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `gemini-3-flash` | $1.500 | $1.500 | — | $1.500 | $1.500 |
-| `gpt-5.4` | $2.500 | $2.500 | — | $75.00 | $2.500 |
-| `claude-sonnet-4.6` | $3.000 | $3.000 | $3.750 | $3.000 | $3.000 |
+| Model | OpenRouter (ref) | Relaydance | UiUiAPI | UnoRouter |
+|---|---|---|---|---|
+| `gemini-3-flash` | $1.500 | — | — | $1.500 |
+| `gpt-5.4` | $2.500 | — | — | — |
+| `claude-sonnet-4.6` | $3.000 | $3.750 | $75.00 | $3.000 |
 
 ### Tier 3 — top frontier (hardest problems) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `grok-4.3` | $1.250 | $1.250 | — | — | — |
-| `claude-opus-4.8` | $5.000 | $5.000 | — | — | — |
-| `gpt-5.5-pro` | $30.00 | — | — | — | — |
-
-### Tier 4 — multimodal (different units, can't compare to text)
-
-| Model | Unit | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|---|
-| `grok-imagine-video-1.5` | USD per second | — | — | — | — | $1.000 |
+| Model | OpenRouter (ref) | Relaydance | UiUiAPI | UnoRouter |
+|---|---|---|---|---|
+| `grok-4.3` | $1.250 | — | — | — |
+| `claude-opus-4.8` | $5.000 | — | — | $5.000 |
+| `gpt-5.5-pro` | $30.00 | — | — | — |
 
 _Full per-model breakdown (including non-canonical models): [`docs/prices.md`](docs/prices.md). Raw snapshots: [`data/snapshots/`](data/snapshots/). Machine-readable: [`data/prices.latest.json`](data/prices.latest.json)._
 

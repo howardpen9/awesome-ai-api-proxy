@@ -806,6 +806,21 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  - name: Impact Relay
+    url: https://impact-relay.com
+    type: aggregator
+    status: unverified
+    payment: [card, crypto]
+    models: [openai, anthropic, gemini, xai, deepseek, zhipu, qwen, moonshot]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

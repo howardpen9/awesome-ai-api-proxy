@@ -806,6 +806,20 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  - name: GetAPI
+    url: https://getapi.trade
+    type: aggregator
+    status: unverified
+    models: [openai, anthropic, deepseek, xai]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Hosted OpenAI- and Anthropic-compatible API gateway for GPT, Claude, DeepSeek, and Grok behind one key and a prepaid USD balance with no subscriptions, per-key budgets, request logs, and public /pricing and /service-status pages; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

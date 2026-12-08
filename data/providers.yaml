@@ -806,6 +806,21 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  - name: 01gate
+    url: https://01gate.com
+    type: aggregator
+    status: unverified
+    models: [openai, anthropic, gemini, xai, deepseek, zhipu, qwen, stepfun]
+    model_count: 17
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI- and Anthropic-compatible gateway (https://api.01gate.com/v1) exposing /v1/chat/completions, /v1/responses, and /v1/messages for 17 models on prepaid pay-as-you-go billing; public rate card at https://01gate.com/guides/llm-api-pricing/ and llms.txt at https://01gate.com/llms.txt."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

@@ -431,6 +431,25 @@ global_gateways:
       zh-TW: "MiniMax 官方 first-party API（type official）；OpenAI https://api.minimax.io/v1、Anthropic https://api.minimax.io/anthropic；定價 https://platform.minimax.io/docs/pricing/overview；串流與 tools 見 https://platform.minimax.io/docs/api-reference/text-chat-openai 與 https://platform.minimax.io/docs/guides/text-m3-function-call。"
       zh-CN: "MiniMax 官方 first-party API（type official）；OpenAI https://api.minimax.io/v1、Anthropic https://api.minimax.io/anthropic；定价 https://platform.minimax.io/docs/pricing/overview；流式与 tools 见 https://platform.minimax.io/docs/api-reference/text-chat-openai 与 https://platform.minimax.io/docs/guides/text-m3-function-call。"
 
+  - name: Mistral AI
+    url: https://console.mistral.ai
+    type: official
+    status: unverified
+    models: [mistral]
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: true
+    supports_tools: true
+    pricing:
+      pricing_url: https://docs.mistral.ai/inference/pricing
+      fetcher: mistral
+      pricing_currency: USD
+    notes:
+      en: "Mistral AI first-party API (type official, not a relay); base https://api.mistral.ai/v1 plus EU/US regional endpoints; pricing https://docs.mistral.ai/inference/pricing; streaming and tools documented at https://docs.mistral.ai/inference/conversations/chat-completion and https://docs.mistral.ai/inference/conversations/function-calling."
+      zh-TW: "Mistral AI 官方 first-party API（type official，非中轉）；base https://api.mistral.ai/v1，另有 EU/US 區域端點；定價 https://docs.mistral.ai/inference/pricing；串流與 tools 見 https://docs.mistral.ai/inference/conversations/chat-completion 與 https://docs.mistral.ai/inference/conversations/function-calling。"
+      zh-CN: "Mistral AI 官方 first-party API（type official，非中转）；base https://api.mistral.ai/v1，另有 EU/US 区域端点；定价 https://docs.mistral.ai/inference/pricing；流式与 tools 见 https://docs.mistral.ai/inference/conversations/chat-completion 与 https://docs.mistral.ai/inference/conversations/function-calling。"
+
   - name: Atlas Cloud
     url: https://www.atlascloud.ai
     type: aggregator

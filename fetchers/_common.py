@@ -81,6 +81,10 @@ def write_snapshot(result: FetchResult, snapshots_dir: Path) -> Path:
     out_dir = snapshots_dir / date_str
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{result.provider_id}.json"
+    # A later success on the same day replaces an earlier failure.
+    error_path = out_dir / f"{result.provider_id}.error.json"
+    if error_path.exists():
+        error_path.unlink()
     out_path.write_text(
         json.dumps(result.model_dump(), indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -95,6 +99,11 @@ def write_error(provider_id: str, exc: BaseException, snapshots_dir: Path) -> Pa
     out_dir = snapshots_dir / date_str
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{provider_id}.error.json"
+    # Don't leave a same-day success file next to the error. build_prices
+    # would treat the .json as a fresh scrape and ignore the failure.
+    ok_path = out_dir / f"{provider_id}.json"
+    if ok_path.exists():
+        ok_path.unlink()
     out_path.write_text(
         json.dumps(
             {

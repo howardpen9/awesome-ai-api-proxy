@@ -806,6 +806,22 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  # Operator self-submission. Not independently verified.
+  - name: Outrun
+    url: https://outrun.to
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic, gemini, grok, deepseek, qwen]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Prepaid OpenAI-compatible API (base https://api.outrun.to/v1); one key for 100+ text, image and video models (GPT, Claude, Gemini, Grok, DeepSeek, Qwen and more) at published per-model prices, no subscription; card top-ups from $5 or a prepaid code; accepts OpenAI, Anthropic and Gemini request formats; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

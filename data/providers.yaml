@@ -917,3 +917,17 @@ self_hosted_alternatives:
     risk_flags: [operator_submitted]
     notes:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
+
+  - name: Compute & Zero-Egress Clearinghouse
+    url: https://github.com/pjrpjr/compute-token-egress-empire
+    type: gateway-oss
+    status: active
+    last_verified: "2026-12-08"
+    verified_by: community
+    entity_registered: false
+    supports_stream: false
+    supports_tools: true
+    notes:
+      en: "Zero-dependency Python 3.12 stdlib multi-provider OpenAI/Anthropic gateway with global semantic caching, deterministic DFA compile-out, exact-Fraction double-entry ledger, and automatic 429/5xx failover."
+      zh-TW: "零依賴 Python 3.12 標準庫多供應商 OpenAI/Anthropic 閘道，內建語意快取、確定性 DFA 編譯旁路、精確分數複式帳本與 429/5xx 自動故障轉移。"
+      zh-CN: "零依赖 Python 3.12 标准库多供应商 OpenAI/Anthropic 网关，内置语义缓存、确定性 DFA 编译旁路、精确分数复式账本与 429/5xx 自动故障转移。"

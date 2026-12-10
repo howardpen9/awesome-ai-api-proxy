@@ -854,6 +854,23 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: Straitly
+    url: https://straitly.ai
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic, gemini, xai, deepseek]
+    model_count: 100
+    discount_vs_official: "up to 20% below list (claimed)"
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible API (base https://api.straitly.ai/v1) that also serves OpenAI Responses and Anthropic Messages on the same key, for 100+ models from Anthropic, OpenAI, Google, xAI, DeepSeek and other labs; prepaid per-token credits from $5 with no subscription; failed requests are not billed; public catalog at /api/catalog."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

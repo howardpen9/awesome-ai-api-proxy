@@ -917,3 +917,17 @@ self_hosted_alternatives:
     risk_flags: [operator_submitted]
     notes:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
+
+  - name: Manifest
+    url: https://github.com/mnfst/llm-gateway
+    type: gateway-oss
+    status: unverified
+    models: [openai, anthropic, gemini, deepseek, mistral, xai, qwen, moonshot, minimax, zhipu, meta]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "MIT TypeScript LLM gateway for self-hosted AI governance: one OpenAI-compatible endpoint in front of your own API keys, local models and custom providers, with fallbacks, per-request cost tracking and spend limits; a paid hosted version exists; operator-submitted, not independently verified."

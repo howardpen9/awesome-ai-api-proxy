@@ -853,6 +853,22 @@ global_gateways:
     risk_flags: [operator_submitted]
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
+  - name: Vergora
+    url: https://vergora.ai
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic, gemini, deepseek, qwen, moonshot, zhipu, minimax]
+    model_count: 49
+    provider_count: 9
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible multi-modal aggregator (text/image/video); pay-as-you-go; public per-model price table at /pricing; operator-submitted, not independently verified."
 
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)

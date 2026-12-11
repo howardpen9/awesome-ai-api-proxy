@@ -789,6 +789,23 @@ global_gateways:
     notes:
       en: "OpenAI-compatible gateway routing Anthropic, OpenAI, Gemini, DeepSeek and other providers on one key; paid plans are billed monthly in crypto."
 
+# Operator-submitted; paid flat-rate passes, no per-token pricing.
+- name: Unlimited AI API
+url: https://robotic.neonode.cloud/
+type: aggregator
+status: unverified
+models: [deepseek, zhipu]
+last_verified: null
+verified_by: community
+entity_registered: unknown
+supports_stream: unknown
+supports_tools: unknown
+risk_flags: [operator_submitted]
+notes:
+  en: "OpenAI- and Anthropic-compatible API (base https://reseller.neonode.cloud/v1) for GLM-5.3 and DeepSeek V4.1 Flash on one key; paid flat-rate passes from $0.99/day with unlimited tokens, no rate limits; operator-submitted, not independently verified."
+  zh-TW: "相容 OpenAI 與 Anthropic 協定的 API（基底 https://reseller.neonode.cloud/v1），以同一金鑰提供 GLM-5.3 與 DeepSeek V4.1 Flash；付費固定費率通票每日 $0.99 起、用量不限、無速率限制；由經營者提交，尚未獨立驗證。"
+  zh-CN: "兼容 OpenAI 与 Anthropic 协议的 API（基底 https://reseller.neonode.cloud/v1），以同一密钥提供 GLM-5.3 与 DeepSeek V4.1 Flash；付费固定费率通票每日 $0.99 起、用量不限、无速率限制；由经营者提交，尚未独立验证。"
+  
   - name: Klinch
     url: https://klinch.app/en/
     type: aggregator

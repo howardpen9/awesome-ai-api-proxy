@@ -407,6 +407,24 @@ comparison_tools:
       zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
 
 global_gateways:
+  - name: APITokens Market
+    url: https://v1.apitokens.market
+    type: aggregator
+    status: unverified
+    payment: [crypto]
+    models: [openai, mistral, perplexity, llama, qwen]
+    model_count: 83
+    provider_count: 4
+    discount_vs_official: "~65% cheaper (claimed)"
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible API gateway aggregating Groq, Mistral, OpenRouter, and Perplexity channels."
+      zh-CN: "聚合 Groq、Mistral、OpenRouter 与 Perplexity 渠道的 OpenAI 兼容 API 网关。"
   - name: OpenRouter
     url: https://openrouter.ai
     type: aggregator

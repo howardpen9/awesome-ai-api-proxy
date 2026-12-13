@@ -306,6 +306,21 @@ china_relays:
       zh-TW: "OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
+  - name: 321AI
+    url: https://321ai.cc
+    type: aggregator
+    status: unverified
+    models: [openai, anthropic, gemini, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Token relay marketplace with multi-provider quotes per model and public price comparison; OpenAI-compatible."
+      zh-TW: "Token 中轉市場，同一模型有多家供應商報價並公開比價；OpenAI 相容。"
+      zh-CN: "Token 中转市场，同一模型有多家供应商报价并公开比价；OpenAI 兼容。"
 # ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------
@@ -406,6 +421,17 @@ comparison_tools:
       zh-TW: "開源聚合工具，追蹤 2,900+ 中繼站的公開倍率與充值比例（每小時更新），附可用性監測與 128K 埋針自測。程式碼：github.com/robbinsz/gptgo。"
       zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
 
+  - name: Agent API AI
+    url: https://agentapiai.com
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Evidence-first register and leaderboards of AI API relay services, with a public read-only API and llms.txt."
+      zh-TW: "以證據為先的 AI API 中轉站名冊與排行榜，提供公開唯讀 API 與 llms.txt。"
+      zh-CN: "以证据为先的 AI API 中转站名册与排行榜，提供公开只读 API 与 llms.txt。"
 global_gateways:
   - name: OpenRouter
     url: https://openrouter.ai

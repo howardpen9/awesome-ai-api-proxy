@@ -370,6 +370,19 @@ comparison_tools:
       zh-TW: "公開中轉站快照，含近 24 小時可用率、首字延遲與標價；另有降智監控頁，展示身份探針一致率、Token 與模型指紋。排序沿用站內規則，含合作檔位與運營加分；部分數據為展示樣本，頁面上有標註。"
       zh-CN: "公开中转站快照，含近 24 小时可用率、首字延迟与标价；另有降智监控页，展示身份探针一致率、Token 与模型指纹。排序沿用站内规则，含合作档位与运营加分；部分数据为展示样本，页面上有标注。"
 
+  # Operator self-submission (maintainer of the site, not a relay).
+  - name: TokenMost
+    url: https://tokenmost.com
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Ledger of free tiers, trial credits and discounts for AI APIs; each entry links to the provider's official page with the date it was checked, plus a free-API comparison page and a monthly summary."
+      zh-TW: "AI API 免費層、試用點數與折扣的台帳：每條記錄附服務商官方頁面連結與核驗日期，另有免費 API 對比頁與月度彙總。"
+      zh-CN: "AI API 免费层、试用积分与折扣的台账：每条记录附服务商官方页面链接与核验日期，另有免费 API 对比页与月度汇总。"
+
 # ---------------------------------------------------------------------------
 # Global gateways / aggregators (海外對比方案)
 # ---------------------------------------------------------------------------

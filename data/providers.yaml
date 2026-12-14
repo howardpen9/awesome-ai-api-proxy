@@ -306,6 +306,26 @@ china_relays:
       zh-TW: "OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
+  - name: 追光API (ChaseLux)
+    url: https://chaselux.com
+    type: mixed
+    status: unverified
+    models: [openai, anthropic, gemini, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    pricing:
+      pricing_url: https://chaselux.com/model-plaza
+      fetcher: chaselux
+      pricing_currency: USD
+    notes:
+      en: "OpenAI/Anthropic-compatible gateway; 92 models across 29 billing groups with grouped pricing (GPT 0.1x~0.11x, Claude 0.12x~1.6x, Gemini 0.5x~1.1x of base); public grouped-price JSON; refundable balance; Chinese UI."
+      zh-TW: "相容 OpenAI／Anthropic 的閘道；92 個模型、29 個計費分組（GPT 0.1x~0.11x、Claude 0.12x~1.6x、Gemini 0.5x~1.1x）；公開分組價格 JSON；餘額可退；中文介面。"
+      zh-CN: "兼容 OpenAI／Anthropic 的网关；92 个模型、29 个计费分组（GPT 0.1x~0.11x、Claude 0.12x~1.6x、Gemini 0.5x~1.1x）；公开分组价格 JSON；余额可退；中文界面。"
+
 # ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------

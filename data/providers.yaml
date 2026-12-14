@@ -854,6 +854,23 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: OriginCoder
+    url: https://origincoder.com
+    type: mixed
+    status: unverified
+    models: [openai, anthropic, gemini, xai, deepseek, zhipu, minimax]
+    model_count: 43
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI- and Anthropic-compatible API (https://origincoder.com/v1; China entry https://cn.origincoder.com/v1); pay-as-you-go (claimed GPT Pro 0.15x-0.35x; public JSON at /api/v1/model-plaza) plus a $0/$0 shared-capacity free channel for deepseek-v4.1-flash only (no card); operator-submitted, not independently verified."
+      zh-TW: "相容 OpenAI / Anthropic 協定（海外 https://origincoder.com/v1，中國大陸入口 https://cn.origincoder.com/v1）；按量計費（自稱 GPT Pro 分組 0.15x-0.35x，公開 JSON 見 /api/v1/model-plaza），另提供僅限 deepseek-v4.1-flash 的免綁卡 $0/$0 免費通道（共享容量，非全站免費）；運營方自薦，未經獨立驗證。"
+      zh-CN: "兼容 OpenAI / Anthropic 协议（海外 https://origincoder.com/v1，国内入口 https://cn.origincoder.com/v1）；按量计费（自称 GPT Pro 分组 0.15x-0.35x，公开 JSON 见 /api/v1/model-plaza），另提供仅限 deepseek-v4.1-flash 的免绑卡 $0/$0 免费通道（共享容量，非全站免费）；运营方自荐，未经独立验证。"
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

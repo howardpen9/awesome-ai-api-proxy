@@ -143,6 +143,7 @@ market, not a workaround niche.
 | 🟡 [Klinch](https://klinch.app/en/) | aggregator | — | OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified. |
 | 🟡 [Kantro](https://kantro.dev) | mixed | Crypto | OpenAI- and Anthropic-compatible gateway exposing /v1/chat/completions, /v1/responses, and /v1/messages; prepaid token billing with per-key spend limits and model allowlists. |
 | 🟡 [AstraPro](https://astrapro.shop) | mixed | Card | Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing. |
+| 🟢 [GrexLabs](https://grexlabs.in) | aggregator | Free/Card | OpenAI-, Anthropic-, and Gemini-compatible gateway for 304 models; 21 keyless `:free` models with no signup or card, pay-as-you-go flagships. Docs: grexlabs.in/docs |
 <!-- providers:global_gateways:end -->
 
 ## Self-hosted alternatives

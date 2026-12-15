@@ -370,6 +370,18 @@ comparison_tools:
       zh-TW: "公開中轉站快照，含近 24 小時可用率、首字延遲與標價；另有降智監控頁，展示身份探針一致率、Token 與模型指紋。排序沿用站內規則，含合作檔位與運營加分；部分數據為展示樣本，頁面上有標註。"
       zh-CN: "公开中转站快照，含近 24 小时可用率、首字延迟与标价；另有降智监控页，展示身份探针一致率、Token 与模型指纹。排序沿用站内规则，含合作档位与运营加分；部分数据为展示样本，页面上有标注。"
 
+  - name: DeeDee Pulse
+    url: https://pulse.deedee.tech
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Monitoring and ranking site for AI API relays: tracks 7-day/30-day availability, multipliers and effective prices across thousands of stations, with model-authenticity and degradation testing."
+      zh-TW: "AI API 中轉站監測與排名站：追蹤數千家站點的 7 天/30 天可用率、倍率與實付價格，並做模型真偽與降智檢測。"
+      zh-CN: "AI API 中转站监测与排名站：追踪数千家站点的 7 天/30 天可用率、倍率与实付价格，并做模型真伪与降智检测。"
+
 # ---------------------------------------------------------------------------
 # Global gateways / aggregators (海外對比方案)
 # ---------------------------------------------------------------------------

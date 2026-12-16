@@ -205,7 +205,7 @@ china_relays:
     supports_tools: unknown
     risk_flags: [operator_submitted]
     pricing:
-      pricing_url: https://teamorouter.com/pricing
+      pricing_url: https://teamorouter.com/models
       fetcher: teamorouter
       pricing_currency: USD
     notes:
@@ -249,9 +249,9 @@ china_relays:
       fetcher: wappkit
       pricing_currency: USD
     notes:
-      en: "new-api OpenAI-compatible gateway with public /api/pricing; listed groups are Codex/Claude-Code pools (no flat default group)."
-      zh-TW: "new-api OpenAI 相容閘道，公開 `/api/pricing`；分組為 Codex／Claude-Code 號池（無扁平 default 組）。"
-      zh-CN: "new-api OpenAI 兼容网关，公开 `/api/pricing`；分组为 Codex／Claude-Code 号池（无扁平 default 组）。"
+      en: "new-api OpenAI-compatible gateway with public /api/pricing; published models are in Codex-Pro and Codex-Plus (no flat default group)."
+      zh-TW: "new-api OpenAI 相容閘道，公開 `/api/pricing`；已發布模型同時屬於 Codex-Pro 與 Codex-Plus（無扁平 default 組）。"
+      zh-CN: "new-api OpenAI 兼容网关，公开 `/api/pricing`；已发布模型同时属于 Codex-Pro 与 Codex-Plus（无扁平 default 组）。"
 
   # Landed from PR #127 (codefarmer4GDP) / issue #84. Public pages describe a
   # supplier-node marketplace, not a mixed official relay. Payment methods are
@@ -392,6 +392,20 @@ comparison_tools:
       en: "Community-submitted; claims 50+ models incl. OpenAI/Anthropic/Google/DeepSeek/xAI."
       zh-TW: "社群投稿；宣稱 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
       zh-CN: "社区投稿；宣称 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。"
+
+  # Landed from PR (robbinsz). Operator self-submission.
+  - name: GPTGo
+    url: https://gptgo.cc
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Open-source aggregator tracking public multipliers and top-up ratios of 2,900+ relays with hourly refresh; includes availability monitoring and a 128K needle self-test. Repo: github.com/robbinsz/gptgo."
+      zh-TW: "開源聚合工具，追蹤 2,900+ 中繼站的公開倍率與充值比例（每小時更新），附可用性監測與 128K 埋針自測。程式碼：github.com/robbinsz/gptgo。"
+      zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
+
 global_gateways:
   - name: OpenRouter
     url: https://openrouter.ai
@@ -431,6 +445,25 @@ global_gateways:
       zh-TW: "MiniMax 官方 first-party API（type official）；OpenAI https://api.minimax.io/v1、Anthropic https://api.minimax.io/anthropic；定價 https://platform.minimax.io/docs/pricing/overview；串流與 tools 見 https://platform.minimax.io/docs/api-reference/text-chat-openai 與 https://platform.minimax.io/docs/guides/text-m3-function-call。"
       zh-CN: "MiniMax 官方 first-party API（type official）；OpenAI https://api.minimax.io/v1、Anthropic https://api.minimax.io/anthropic；定价 https://platform.minimax.io/docs/pricing/overview；流式与 tools 见 https://platform.minimax.io/docs/api-reference/text-chat-openai 与 https://platform.minimax.io/docs/guides/text-m3-function-call。"
 
+  - name: Mistral AI
+    url: https://console.mistral.ai
+    type: official
+    status: unverified
+    models: [mistral]
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: true
+    supports_tools: true
+    pricing:
+      pricing_url: https://docs.mistral.ai/inference/pricing
+      fetcher: mistral
+      pricing_currency: USD
+    notes:
+      en: "Mistral AI first-party API (type official, not a relay); base https://api.mistral.ai/v1 plus EU/US regional endpoints; pricing https://docs.mistral.ai/inference/pricing; streaming and tools documented at https://docs.mistral.ai/inference/conversations/chat-completion and https://docs.mistral.ai/inference/conversations/function-calling."
+      zh-TW: "Mistral AI 官方 first-party API（type official，非中轉）；base https://api.mistral.ai/v1，另有 EU/US 區域端點；定價 https://docs.mistral.ai/inference/pricing；串流與 tools 見 https://docs.mistral.ai/inference/conversations/chat-completion 與 https://docs.mistral.ai/inference/conversations/function-calling。"
+      zh-CN: "Mistral AI 官方 first-party API（type official，非中转）；base https://api.mistral.ai/v1，另有 EU/US 区域端点；定价 https://docs.mistral.ai/inference/pricing；流式与 tools 见 https://docs.mistral.ai/inference/conversations/chat-completion 与 https://docs.mistral.ai/inference/conversations/function-calling。"
+
   - name: Atlas Cloud
     url: https://www.atlascloud.ai
     type: aggregator
@@ -449,9 +482,9 @@ global_gateways:
       fetcher: atlascloud
       pricing_currency: USD
     notes:
-      en: "Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). Public OpenAI-compatible /v1/models endpoint exposes per-token pricing including cache-read."
-      zh-TW: "多模態聚合平台；影像/影片模型多（Grok Imagine、Kling、ByteDance、Vidu）。公開 OpenAI 相容 `/v1/models` 含 cache-read 計價。"
-      zh-CN: "多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。公开 OpenAI 兼容 `/v1/models` 含 cache-read 计价。"
+      en: "Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). On 2026-12-03, GET /v1/models returned 401 without a key, so the price table carries the 2026-10-22 snapshot forward instead of dropping those rows."
+      zh-TW: "多模態聚合平台；影像/影片模型多（Grok Imagine、Kling、ByteDance、Vidu）。2026-12-03 無金鑰請求 /v1/models 回 401，價格表保留 2026-10-22 快照，而不是刪掉這些列。"
+      zh-CN: "多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。2026-12-03 无密钥请求 /v1/models 返回 401，价格表保留 2026-10-22 快照，而不是删掉这些行。"
 
   - name: Relaydance
     url: https://relaydance.com
@@ -813,6 +846,12 @@ global_gateways:
     status: unverified
     payment: [card]
     models: [openai, anthropic, gemini, grok, deepseek, qwen]
+  - name: Impact Relay
+    url: https://impact-relay.com
+    type: aggregator
+    status: unverified
+    payment: [card, crypto]
+    models: [openai, anthropic, gemini, xai, deepseek, zhipu, qwen, moonshot]
     last_verified: null
     verified_by: community
     entity_registered: unknown
@@ -821,6 +860,7 @@ global_gateways:
     risk_flags: [operator_submitted]
     notes:
       en: "Prepaid OpenAI-compatible API (base https://api.outrun.to/v1); one key for 100+ text, image and video models (GPT, Claude, Gemini, Grok, DeepSeek, Qwen and more) at published per-model prices, no subscription; card top-ups from $5 or a prepaid code; accepts OpenAI, Anthropic and Gemini request formats; operator-submitted, not independently verified."
+      en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)

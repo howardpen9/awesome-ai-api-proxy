@@ -107,9 +107,10 @@ market, not a workaround niche.
 | 🟡 [玄枢API (XuanShu API)](https://www.xuanshuapi.com) | mixed | Invoice | unverified · ⚠ operator-self | Serves Anthropic Messages and Gemini v1beta at the root host and OpenAI Responses and Chat Completions under /v1; model visibility and pricing are per-key and per-group, set in the console. |
 | 🟡 [TeamoRouter](https://teamorouter.com) | mixed | Alipay/WeChat/Card/Crypto | unverified · ⚠ operator-self | OpenAI / Anthropic / Gemini-compatible gateway; Alipay, WeChat, card and USDT (BEP20 / TRC20 / ERC20); image models on /v1/images/generations with the same key; operator-claimed multi-upstream routing with Claude Code / Codex setup guides and gpt-6-astra support. |
 | 🟡 [wawazz.xyz](https://wawazz.xyz) | mixed | WeChat | unverified · ⚠ operator-self, cheap-trap | OpenAI-compatible API at /v1; WeChat pay; operator-claimed GPT pricing as low as 0.07x official. |
-| 🟡 [Wappkit API](https://api.wappkit.com) | mixed | — | unverified · ⚠ operator-self | new-api OpenAI-compatible gateway with public /api/pricing; listed groups are Codex/Claude-Code pools (no flat default group). |
+| 🟡 [Wappkit API](https://api.wappkit.com) | mixed | — | unverified · ⚠ operator-self | new-api OpenAI-compatible gateway with public /api/pricing; published models are in Codex-Pro and Codex-Plus (no flat default group). |
 | 🟡 [TokenDos](https://www.tokendos.com) | aggregator | — | unverified · ⚠ operator-self | Token-sharing marketplace routing across multiple supplier nodes; OpenAI /v1 and Anthropic endpoints with a public pricing and availability page. |
 | 🟡 [DSH API](https://api.dshapi.icu) | mixed | Alipay/WeChat | unverified · ⚠ operator-self, no-entity | OpenAI- and Anthropic-compatible gateway; QQ-mail registration, Alipay/WeChat payment, per-token billing. |
+| 🟡 [NiceAI](https://niceai.dev) | mixed | Alipay/WeChat | unverified · ⚠ operator-self | OpenAI-compatible AI API gateway; one key, one endpoint, pay-as-you-go; supports /v1/chat/completions and Anthropic /v1/messages; API base https://api.niceai.dev (SDK base_url https://api.niceai.dev/v1). |
 <!-- providers:china_relays:end -->
 
 > **Inclusion ≠ endorsement.** Listing documents the market. Always run the
@@ -122,7 +123,7 @@ market, not a workaround niche.
 |---|---|---|---|
 | 🟢 [OpenRouter](https://openrouter.ai) | aggregator | Card/Crypto | Official-authorized routing, ~5% markup. ARR reportedly $5M (2025-05) to ~$50M (early 2026). Public JSON API at /api/v1/models with normalized per-token pricing. |
 | 🟢 [MiniMax Open Platform](https://platform.minimax.io) | official | — | MiniMax first-party API platform (type official); OpenAI https://api.minimax.io/v1 and Anthropic https://api.minimax.io/anthropic bases; pricing https://platform.minimax.io/docs/pricing/overview; stream and tools documented https://platform.minimax.io/docs/api-reference/text-chat-openai and https://platform.minimax.io/docs/guides/text-m3-function-call. |
-| 🟢 [Atlas Cloud](https://www.atlascloud.ai) | aggregator | Card | Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). Public OpenAI-compatible /v1/models endpoint exposes per-token pricing including cache-read. |
+| 🟢 [Atlas Cloud](https://www.atlascloud.ai) | aggregator | Card | Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). On 2026-12-03, GET /v1/models returned 401 without a key, so the price table carries the 2026-10-22 snapshot forward instead of dropping those rows. |
 | 🟢 [Relaydance](https://relaydance.com) | mixed | Alipay/WeChat/Card | 新-API (Calcium-Ion fork) operator focused on xAI Grok + ByteDance Doubao. Public /api/pricing returns ratio-based pricing (model_ratio × $2 / 1M tokens). |
 | 🟢 [LiteLLM](https://litellm.ai) | gateway-oss | — | Open-source gateway + enterprise tier. Self-hosted; not retail. |
 | 🟢 [Helicone](https://helicone.ai) | observability | — | LLM observability gateway; logging/analytics focus. |
@@ -139,6 +140,9 @@ market, not a workaround niche.
 | 🟡 [XiuRouter](https://router.xiu.ai) | aggregator | — | Hosted usage-based gateway exposing OpenAI Chat Completions and Responses, Anthropic Messages, and Gemini GenerateContent, with scoped API keys and per-request usage and cost records. |
 | 🟡 [BetterToken](https://bettertoken.ai) | aggregator | Card | OpenAI- and Anthropic-compatible gateway (chat/completions, responses, messages) for Claude, GPT, Gemini, DeepSeek, Kimi, GLM, MiniMax and Qwen; prepaid pay-as-you-go; public pricing JSON at /api/pricing, with each model's access-group ratio applied. |
 | 🟡 [APIClaw](https://apiclaw.biz) | aggregator | Crypto | OpenAI-compatible gateway routing Anthropic, OpenAI, Gemini, DeepSeek and other providers on one key; paid plans are billed monthly in crypto. |
+| 🟡 [Klinch](https://klinch.app/en/) | aggregator | — | OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified. |
+| 🟡 [Kantro](https://kantro.dev) | mixed | Crypto | OpenAI- and Anthropic-compatible gateway exposing /v1/chat/completions, /v1/responses, and /v1/messages; prepaid token billing with per-key spend limits and model allowlists. |
+| 🟡 [AstraPro](https://astrapro.shop) | mixed | Card | Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing. |
 <!-- providers:global_gateways:end -->
 
 ## Self-hosted alternatives
@@ -173,6 +177,7 @@ You give up the relay's Alipay/WeChat convenience and accept ops overhead.
 | 🔴 [awesome-ai-proxy (mn-api, unmaintained)](https://github.com/mn-api/awesome-ai-proxy) | Original list (~31 stations); no longer maintained as of 2026. |
 | 🟡 [China AI Arbitrage](https://www.china-ai-arbitrage.xyz) | Price and quota comparison of 60+ Chinese AI platforms, ranked LLM API relays, and daily-updated free-tier tracking. |
 | 🟡 [gateway-price-check (CLI)](https://github.com/happy520ai/gateway-price-check) | Zero-dependency CLI: one unauthenticated GET /v1/models per endpoint, five-way verdict (YES/NO/AUTH/ERR/UNKNOWN) that keeps 'no prices published' separate from 'I could not read it'; CI re-runs it over 11 gateways daily and archives the raw readings. |
+| 🟡 [Folkbench](https://folkbench.com/arena) | Public relay snapshot with 24h availability, time-to-first-token, and listed price, plus a degradation-monitor page for identity-probe agreement, token stats, and model-fingerprint fields. Ordering follows the site's rules, including partner tier and editorial adjustments; some data are labeled display samples. |
 | 🟡 [CoderPlan](https://coderplan.ai) | Community-submitted; claims 50+ models incl. OpenAI/Anthropic/Google/DeepSeek/xAI. |
 <!-- providers:comparison_tools:end -->
 
@@ -255,9 +260,9 @@ from operators — one factual sentence in `notes`, no superlatives.
 > Machine-readable source: [`data/prices.latest.json`](data/prices.latest.json).
 
 <!-- prices:start -->
-_Snapshot date: **2026-10-22**. 3956 price records across 5 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting._
+_Snapshot date: **2026-12-03**. 2547 price records across 7 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting. Carried forward, not freshly scraped: atlascloud (374 rows from 2026-10-22, HTTPStatusError)._
 
-#### Six indicator models, six providers, one snapshot
+#### Six indicator models, 7 providers, one snapshot
 
 **Absolute prices — tier ladder (input)** · ▼ marks the cheapest provider per model
 
@@ -275,32 +280,25 @@ _Output-token equivalents and the full-matrix heatmap: [`assets/charts/`](assets
 
 ### Tier 1 — cheapest viable (routine, batch summaries) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `deepseek-v3` | $0.257 | — | — | — | $2.000 |
-| `deepseek-r1` | — | — | — | — | $4.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `deepseek-v3` | $0.257 | — | — | — | — | — | — |
 
 ### Tier 2 — daily driver (agent, coding) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `gemini-3-flash` | $1.500 | $1.500 | — | $1.500 | $1.500 |
-| `gpt-5.4` | $2.500 | $2.500 | — | $75.00 | $2.500 |
-| `claude-sonnet-4.6` | $3.000 | $3.000 | $3.750 | $3.000 | $3.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `gemini-3-flash` | $1.500 | $1.500 | — | — | — | $0.500 ⚠ | — |
+| `gpt-5.4` | $2.500 | $2.500 | — | — | $1.552 | — | $0.111 ⚠ |
+| `claude-sonnet-4.6` | $3.000 | $3.000 | $3.750 | $75.00 | — | $3.000 | — |
 
 ### Tier 3 — top frontier (hardest problems) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `grok-4.3` | $1.250 | $1.250 | — | — | — |
-| `claude-opus-4.8` | $5.000 | $5.000 | — | — | — |
-| `gpt-5.5-pro` | $30.00 | — | — | — | — |
-
-### Tier 4 — multimodal (different units, can't compare to text)
-
-| Model | Unit | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|---|
-| `grok-imagine-video-1.5` | USD per second | — | — | — | — | $1.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `grok-4.3` | $1.250 | $1.250 | — | — | — | — | — |
+| `claude-opus-4.8` | $5.000 | $5.000 | — | — | $1.430 ⚠ | $5.000 | — |
+| `gpt-5.5-pro` | $30.00 | — | — | — | — | — | — |
 
 _Full per-model breakdown (including non-canonical models): [`docs/prices.md`](docs/prices.md). Raw snapshots: [`data/snapshots/`](data/snapshots/). Machine-readable: [`data/prices.latest.json`](data/prices.latest.json)._
 

@@ -11,16 +11,54 @@ from __future__ import annotations
 import os
 import sys
 import traceback
+from pathlib import Path
 
 import yaml
 from rich.console import Console
 
 from fetchers import get_fetcher
-from fetchers._common import write_error, write_snapshot
+from fetchers._common import FetchResult, write_error, write_snapshot
 
 from ._paths import PROVIDERS_YAML, SNAPSHOTS_DIR
 
 console = Console()
+
+
+def _display_path(path: Path) -> str:
+    root = SNAPSHOTS_DIR.parent.parent
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return str(path)
+
+
+class EmptyPriceSnapshot(RuntimeError):
+    """Fetcher returned without raising, but recorded nothing we can price."""
+
+    def __init__(self, provider_id: str, raw_model_count: int, record_count: int) -> None:
+        self.provider_id = provider_id
+        self.raw_model_count = raw_model_count
+        self.record_count = record_count
+        super().__init__(
+            f"{provider_id} produced no priced records "
+            f"(raw_model_count={raw_model_count}, records={record_count})"
+        )
+
+
+def require_priced_records(result: FetchResult) -> None:
+    """Treat a successful empty scrape as a failure.
+
+    `raw_model_count == 0` means the page or payload had nothing to read
+    (TeamoRouter's stale selectors). `records == 0` with a non-zero raw count
+    means models were seen and then all filtered out (Wappkit's renamed group).
+    Either case must be an error snapshot, not an ok empty file.
+    """
+    if result.raw_model_count == 0 or len(result.records) == 0:
+        raise EmptyPriceSnapshot(
+            result.provider_id,
+            result.raw_model_count,
+            len(result.records),
+        )
 
 
 def discover_fetchers() -> dict[str, str]:
@@ -62,16 +100,22 @@ def run_fetcher(fetcher_id: str, display_name: str) -> bool:
     try:
         fn = get_fetcher(fetcher_id)
         result = fn()
+        require_priced_records(result)
+    except EmptyPriceSnapshot as exc:
+        err_path = write_error(fetcher_id, exc, SNAPSHOTS_DIR)
+        console.print(f"[red]fail[/red] {exc}")
+        console.print(f"       error log → {_display_path(err_path)}")
+        return False
     except Exception as exc:
         err_path = write_error(fetcher_id, exc, SNAPSHOTS_DIR)
         console.print(f"[red]fail[/red] {type(exc).__name__}: {exc}")
-        console.print(f"       error log → {err_path.relative_to(SNAPSHOTS_DIR.parent.parent)}")
+        console.print(f"       error log → {_display_path(err_path)}")
         console.print(traceback.format_exc())
         return False
     snapshot_path = write_snapshot(result, SNAPSHOTS_DIR)
     console.print(
         f"[green]ok[/green] {len(result.records)} records "
-        f"(from {result.raw_model_count} raw models) → {snapshot_path.relative_to(SNAPSHOTS_DIR.parent.parent)}"
+        f"(from {result.raw_model_count} raw models) → {_display_path(snapshot_path)}"
     )
     return True
 

@@ -100,9 +100,10 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中转站
 | 🟡 [玄枢API (XuanShu API)](https://www.xuanshuapi.com) | mixed | 对公 | unverified · ⚠ 自荐 | 根路径提供 Anthropic Messages 与 Gemini v1beta，/v1 下提供 OpenAI Responses 与 Chat Completions；模型可见性与价格按 Key 和分组在控制台配置。 |
 | 🟡 [TeamoRouter](https://teamorouter.com) | mixed | 支付宝/微信/卡/加密货币 | unverified · ⚠ 自荐 | 兼容 OpenAI／Anthropic／Gemini 的网关；支付宝、微信支付、信用卡与 USDT（BEP20／TRC20／ERC20）；同一个 key 可用 /v1/images/generations 调用 GPT Image 2／2.5 与 Gemini 生图模型；运营方宣称多上游路由，并有 Claude Code／Codex 配置教程与 gpt-6-astra 支持。 |
 | 🟡 [wawazz.xyz](https://wawazz.xyz) | mixed | 微信 | unverified · ⚠ 自荐, 价过低 | OpenAI 兼容 `/v1`；微信支付；运营方宣称 GPT 可低至官方价 0.07 倍。 |
-| 🟡 [Wappkit API](https://api.wappkit.com) | mixed | — | unverified · ⚠ 自荐 | new-api OpenAI 兼容网关，公开 `/api/pricing`；分组为 Codex／Claude-Code 号池（无扁平 default 组）。 |
+| 🟡 [Wappkit API](https://api.wappkit.com) | mixed | — | unverified · ⚠ 自荐 | new-api OpenAI 兼容网关，公开 `/api/pricing`；已发布模型同时属于 Codex-Pro 与 Codex-Plus（无扁平 default 组）。 |
 | 🟡 [TokenDos](https://www.tokendos.com) | aggregator | — | unverified · ⚠ 自荐 | 连接供应节点与调用方的 Token 共享市场；提供 OpenAI /v1 与 Anthropic 端点，以及公开查价与可用率页面。 |
 | 🟡 [DSH API](https://api.dshapi.icu) | mixed | 支付宝/微信 | unverified · ⚠ 自荐, 无主体 | OpenAI 与 Anthropic 双协议兼容网关；QQ 邮箱注册、支付宝/微信支付、按量计费。 |
+| 🟡 [NiceAI](https://niceai.dev) | mixed | 支付宝/微信 | unverified · ⚠ 自荐 | OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。 |
 <!-- providers:china_relays:end -->
 
 > **收录 ≠ 推荐。** 收录是为了记录市场。打款或传数据前请先走
@@ -115,7 +116,7 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中转站
 |---|---|---|---|
 | 🟢 [OpenRouter](https://openrouter.ai) | aggregator | 卡/加密货币 | 官方授权路由，加价约 5%；400+ 模型、60+ 供应商。ARR 据报约 $5M（2025-05）→ 约 $50M（2026 初）。公开 `/api/v1/models` JSON。 |
 | 🟢 [MiniMax Open Platform](https://platform.minimax.io) | official | — | MiniMax 官方 first-party API（type official）；OpenAI https://api.minimax.io/v1、Anthropic https://api.minimax.io/anthropic；定价 https://platform.minimax.io/docs/pricing/overview；流式与 tools 见 https://platform.minimax.io/docs/api-reference/text-chat-openai 与 https://platform.minimax.io/docs/guides/text-m3-function-call。 |
-| 🟢 [Atlas Cloud](https://www.atlascloud.ai) | aggregator | 卡 | 多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。公开 OpenAI 兼容 `/v1/models` 含 cache-read 计价。 |
+| 🟢 [Atlas Cloud](https://www.atlascloud.ai) | aggregator | 卡 | 多模态聚合平台；图像/视频模型多（Grok Imagine、Kling、ByteDance、Vidu）。2026-12-03 无密钥请求 /v1/models 返回 401，价格表保留 2026-10-22 快照，而不是删掉这些行。 |
 | 🟢 [Relaydance](https://relaydance.com) | mixed | 支付宝/微信/卡 | 基于 new-api 的中文界面海外站，主打 xAI Grok + 字节跳动 Doubao。`/api/pricing` 公开倍率计价（model_ratio × $2/1M tokens）。 |
 | 🟢 [LiteLLM](https://litellm.ai) | gateway-oss | — | 开源网关（100+ 供应商）+ 企业版。自托管，自带 Key。 |
 | 🟢 [Helicone](https://helicone.ai) | observability | — | LLM 可观测性网关；日志/成本分析。 |
@@ -132,6 +133,9 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中转站
 | 🟡 [XiuRouter](https://router.xiu.ai) | aggregator | — | 托管的按量计费网关，提供 OpenAI Chat Completions 与 Responses、Anthropic Messages 和 Gemini GenerateContent，并支持受限 API Key 及逐请求用量与费用记录。 |
 | 🟡 [BetterToken](https://bettertoken.ai) | aggregator | 卡 | OpenAI- and Anthropic-compatible gateway (chat/completions, responses, messages) for Claude, GPT, Gemini, DeepSeek, Kimi, GLM, MiniMax and Qwen; prepaid pay-as-you-go; public pricing JSON at /api/pricing, with each model's access-group ratio applied. |
 | 🟡 [APIClaw](https://apiclaw.biz) | aggregator | 加密货币 | OpenAI-compatible gateway routing Anthropic, OpenAI, Gemini, DeepSeek and other providers on one key; paid plans are billed monthly in crypto. |
+| 🟡 [Klinch](https://klinch.app/en/) | aggregator | — | OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified. |
+| 🟡 [Kantro](https://kantro.dev) | mixed | 加密货币 | 兼容 OpenAI 与 Anthropic 协议的 API 网关，提供 /v1/chat/completions、/v1/responses 与 /v1/messages 端点，支持预付按量计费、密钥花费上限与模型白名单。 |
+| 🟡 [AstraPro](https://astrapro.shop) | mixed | 卡 | Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing. |
 <!-- providers:global_gateways:end -->
 
 ## 自托管替代方案
@@ -163,6 +167,7 @@ OpenAI、Anthropic、Google 等官方 API，而是把 `base_url` 改成中转站
 | 🔴 [awesome-ai-proxy (mn-api, unmaintained)](https://github.com/mn-api/awesome-ai-proxy) | 最早的清单（约 31 家）。**2026 年起已停更** —— 本仓库延续这一工作。 |
 | 🟡 [China AI Arbitrage](https://www.china-ai-arbitrage.xyz) | 60+ 中国 AI 平台的价格与额度比价、LLM API 中转站排名、每日更新的免费额度追踪。 |
 | 🟡 [gateway-price-check (CLI)](https://github.com/happy520ai/gateway-price-check) | 零依赖 CLI：对每个端点发一次免验证的 GET /v1/models，五档判定（YES/NO/AUTH/ERR/UNKNOWN）把「没有公布价格」与「我读不到」分开；CI 每日量 11 家并归档原始读数。 |
+| 🟡 [Folkbench](https://folkbench.com/arena) | 公开中转站快照，含近 24 小时可用率、首字延迟与标价；另有降智监控页，展示身份探针一致率、Token 与模型指纹。排序沿用站内规则，含合作档位与运营加分；部分数据为展示样本，页面上有标注。 |
 | 🟡 [CoderPlan](https://coderplan.ai) | 社区投稿；宣称 50+ 模型，含 OpenAI/Anthropic/Google/DeepSeek/xAI。 |
 <!-- providers:comparison_tools:end -->
 
@@ -239,9 +244,9 @@ schema 见 [CONTRIBUTING.md](CONTRIBUTING.md)；
 > 机器可读资料：[`data/prices.latest.json`](data/prices.latest.json)。
 
 <!-- prices:start -->
-_Snapshot date: **2026-10-22**. 3956 price records across 5 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting._
+_Snapshot date: **2026-12-03**. 2547 price records across 7 providers. **Reference column** is OpenRouter (officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. ⚠ = relay quotes <50% of OpenRouter — verify with [canary prompts](docs/canary-prompts.md) before trusting. Carried forward, not freshly scraped: atlascloud (374 rows from 2026-10-22, HTTPStatusError)._
 
-#### Six indicator models, six providers, one snapshot
+#### Six indicator models, 7 providers, one snapshot
 
 **Absolute prices — tier ladder (input)** · ▼ marks the cheapest provider per model
 
@@ -259,32 +264,25 @@ _Output-token equivalents and the full-matrix heatmap: [`assets/charts/`](assets
 
 ### Tier 1 — cheapest viable (routine, batch summaries) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `deepseek-v3` | $0.257 | — | — | — | $2.000 |
-| `deepseek-r1` | — | — | — | — | $4.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `deepseek-v3` | $0.257 | — | — | — | — | — | — |
 
 ### Tier 2 — daily driver (agent, coding) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `gemini-3-flash` | $1.500 | $1.500 | — | $1.500 | $1.500 |
-| `gpt-5.4` | $2.500 | $2.500 | — | $75.00 | $2.500 |
-| `claude-sonnet-4.6` | $3.000 | $3.000 | $3.750 | $3.000 | $3.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `gemini-3-flash` | $1.500 | $1.500 | — | — | — | $0.500 ⚠ | — |
+| `gpt-5.4` | $2.500 | $2.500 | — | — | $1.552 | — | $0.111 ⚠ |
+| `claude-sonnet-4.6` | $3.000 | $3.000 | $3.750 | $75.00 | — | $3.000 | — |
 
 ### Tier 3 — top frontier (hardest problems) — USD per 1M input tokens
 
-| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|
-| `grok-4.3` | $1.250 | $1.250 | — | — | — |
-| `claude-opus-4.8` | $5.000 | $5.000 | — | — | — |
-| `gpt-5.5-pro` | $30.00 | — | — | — | — |
-
-### Tier 4 — multimodal (different units, can't compare to text)
-
-| Model | Unit | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | bltcy |
-|---|---|---|---|---|---|---|
-| `grok-imagine-video-1.5` | USD per second | — | — | — | — | $1.000 |
+| Model | OpenRouter (ref) | Atlas Cloud | Relaydance | UiUiAPI | TeamoRouter | UnoRouter | Wappkit API |
+|---|---|---|---|---|---|---|---|
+| `grok-4.3` | $1.250 | $1.250 | — | — | — | — | — |
+| `claude-opus-4.8` | $5.000 | $5.000 | — | — | $1.430 ⚠ | $5.000 | — |
+| `gpt-5.5-pro` | $30.00 | — | — | — | — | — | — |
 
 _Full per-model breakdown (including non-canonical models): [`docs/prices.md`](docs/prices.md). Raw snapshots: [`data/snapshots/`](data/snapshots/). Machine-readable: [`data/prices.latest.json`](data/prices.latest.json)._
 

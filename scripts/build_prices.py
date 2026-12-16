@@ -105,6 +105,125 @@ def _load_snapshots(snapshot_dir: Path) -> list[dict]:
     return flat
 
 
+def _latest_priced_snapshot(
+    snapshots_root: Path, provider_id: str, *, before: str
+) -> tuple[str, list[dict]] | None:
+    """Newest earlier `<date>/<provider>.json` that actually contains records."""
+    found: list[tuple[str, list[dict]]] = []
+    for path in snapshots_root.glob(f"*/{provider_id}.json"):
+        if path.name.endswith(".error.json"):
+            continue
+        date = path.parent.name
+        if date >= before:
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        records = payload.get("records") or []
+        if records:
+            found.append((date, records))
+    if not found:
+        return None
+    return max(found, key=lambda item: item[0])
+
+
+def _carry_forward_note(provider_id: str, prev_date: str, snapshot_date: str, err: dict) -> str:
+    error_type = str(err.get("error_type") or "error")
+    message = str(err.get("error_message") or "").replace("\n", " ").strip()
+    if len(message) > 240:
+        message = message[:237] + "..."
+    detail = f"{error_type}: {message}" if message else error_type
+    return (
+        f"Carried forward from data/snapshots/{prev_date}/{provider_id}.json "
+        f"because the {snapshot_date} scrape failed ({detail}). "
+        "Not a freshly scraped price."
+    )
+
+
+def carry_forward_failed_providers(
+    snapshot_dir: Path,
+    records: list[dict],
+    *,
+    snapshots_root: Path | None = None,
+) -> list[dict]:
+    """Keep the last successful rows when today's scrape wrote an error file.
+
+    Inactive providers are not scraped and have no `*.error.json`, so their
+    old rows are not carried forward (bltcy's drop is intentional). A failed
+    scrape — including HTTP 401 and a zero-record result — keeps the previous
+    prices, with `carried_forward` set so they are not mistaken for a fresh
+    scrape. Prices are copied unchanged.
+    """
+    root = snapshots_root or SNAPSHOTS_DIR
+    before = snapshot_dir.name
+    present = {rec.get("provider_id") for rec in records}
+    carried: list[dict] = []
+    for err_path in sorted(snapshot_dir.glob("*.error.json")):
+        provider_id = err_path.name[: -len(".error.json")]
+        if not provider_id or provider_id in present:
+            continue
+        previous = _latest_priced_snapshot(root, provider_id, before=before)
+        if previous is None:
+            continue
+        prev_date, prev_records = previous
+        try:
+            err = json.loads(err_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            err = {}
+        if not isinstance(err, dict):
+            err = {}
+        note = _carry_forward_note(provider_id, prev_date, before, err)
+        error_type = err.get("error_type")
+        for rec in prev_records:
+            if not isinstance(rec, dict):
+                continue
+            copied = dict(rec)
+            copied["carried_forward"] = True
+            copied["carried_forward_from"] = prev_date
+            if error_type:
+                copied["carried_forward_error_type"] = error_type
+            existing = copied.get("notes")
+            copied["notes"] = note if not existing else f"{existing} {note}"
+            carried.append(copied)
+        console.print(
+            f"[yellow]carry forward[/yellow] {provider_id}: {len(prev_records)} rows "
+            f"from {prev_date} ({error_type or 'error'})"
+        )
+    return records + carried
+
+
+def _carry_forward_summary(records: list[dict]) -> dict[str, dict]:
+    summary: dict[str, dict] = {}
+    for rec in records:
+        if not rec.get("carried_forward"):
+            continue
+        provider_id = rec.get("provider_id") or "?"
+        slot = summary.setdefault(
+            provider_id,
+            {"from": rec.get("carried_forward_from"), "records": 0},
+        )
+        slot["records"] += 1
+        if rec.get("carried_forward_error_type"):
+            slot["error_type"] = rec["carried_forward_error_type"]
+    return summary
+
+
+def _carry_forward_blurb(records: list[dict]) -> str:
+    summary = _carry_forward_summary(records)
+    if not summary:
+        return ""
+    parts = []
+    for provider_id in sorted(summary):
+        slot = summary[provider_id]
+        err = slot.get("error_type")
+        err_text = f", {err}" if err else ""
+        parts.append(
+            f"{provider_id} ({slot['records']} rows from {slot.get('from')}{err_text})"
+        )
+    return " Carried forward, not freshly scraped: " + "; ".join(parts) + "."
+
+
 def _load_submitted_prices() -> list[dict]:
     """Read each provider's pricing.submitted_prices and convert to PriceRecord-shaped dicts."""
     doc = yaml.safe_load(PROVIDERS_YAML.read_text(encoding="utf-8"))
@@ -207,19 +326,17 @@ def _append_history(records: list[dict], snapshot_date: str) -> None:
         provider_counts[rec["provider_id"]] += 1
         if rec.get("canonical_model"):
             canonical_seen.add(rec["canonical_model"])
-    line = (
-        json.dumps(
-            {
-                "snapshot_date": snapshot_date,
-                "generated_at": datetime.now(timezone.utc).isoformat(),
-                "record_count": len(records),
-                "providers": dict(provider_counts),
-                "canonical_models_seen": sorted(canonical_seen),
-            },
-            ensure_ascii=False,
-        )
-        + "\n"
-    )
+    payload = {
+        "snapshot_date": snapshot_date,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "record_count": len(records),
+        "providers": dict(provider_counts),
+        "canonical_models_seen": sorted(canonical_seen),
+    }
+    carried = _carry_forward_summary(records)
+    if carried:
+        payload["carried_forward"] = carried
+    line = json.dumps(payload, ensure_ascii=False) + "\n"
     with PRICES_HISTORY.open("a", encoding="utf-8") as f:
         f.write(line)
 
@@ -375,7 +492,8 @@ def _build_tier_tables(
         f"{len(providers_in_use)} providers. **Reference column** is OpenRouter "
         f"(officially-authorized, ~5% markup). Rows sorted cheapest-by-OpenRouter first. "
         f"⚠ = relay quotes <50% of OpenRouter — verify with "
-        f"[canary prompts](docs/canary-prompts.md) before trusting.{manual_note}_\n\n"
+        f"[canary prompts](docs/canary-prompts.md) before trusting.{manual_note}"
+        f"{_carry_forward_blurb(records)}_\n\n"
         f"#### Six indicator models, {len(providers_in_use)} providers, one snapshot\n\n"
         f"**Absolute prices — tier ladder (input)** · ▼ marks the cheapest provider per model\n\n"
         f"![Tier-ladder input pricing](assets/charts/tier-ladder-input.svg)\n\n"
@@ -425,9 +543,15 @@ def _build_full_doc(records: list[dict], snapshot_date: str) -> str:
         f"_Generated from `data/snapshots/{snapshot_date}/` by `scripts/build_prices.py`._  ",
         f"_Snapshot date: **{snapshot_date}**. Machine-readable source: [`data/prices.latest.json`](../data/prices.latest.json)._",
         "",
+    ]
+    blurb = _carry_forward_blurb(records).strip()
+    if blurb:
+        lines.append(f"_{blurb}_")
+        lines.append("")
+    lines.extend([
         "For the curated tier-ladder comparison, see the README. This page is the full dump — every model surface, no curation.",
         "",
-    ]
+    ])
     for pid in sorted(by_provider):
         recs = by_provider[pid]
         provider_name = recs[0]["provider_name"]
@@ -435,13 +559,28 @@ def _build_full_doc(records: list[dict], snapshot_date: str) -> str:
         lines.append(f"## {provider_name} — `{pid}`")
         lines.append("")
         lines.append(f"Source: <{source}> · Records: {len(recs)}")
+        carried_rows = [rec for rec in recs if rec.get("carried_forward")]
+        if carried_rows:
+            dates = ", ".join(
+                sorted({str(rec.get("carried_forward_from")) for rec in carried_rows})
+            )
+            lines.append(
+                f"Carried forward from {dates} "
+                f"({len(carried_rows)} of {len(recs)} rows). "
+                f"The {snapshot_date} scrape failed for this provider; "
+                "these prices were not freshly scraped."
+            )
         lines.append("")
         lines.append("| Model | Canonical | Unit | Price (USD) |")
         lines.append("|---|---|---|---|")
-        for rec in sorted(recs, key=lambda r: (r["raw_model_name"], r["unit"])):
+        for rec in sorted(recs, key=lambda r: (r["raw_model_name"], r["unit"], r.get("notes") or "")):
+            model = f"`{rec['raw_model_name']}`"
+            # Long carry-forward notes are stated once in the section header.
+            if rec.get("notes") and not rec.get("carried_forward"):
+                model += f" — {rec['notes']}"
             lines.append(
-                "| `{model}` | {canon} | {unit} | {price} |".format(
-                    model=rec["raw_model_name"],
+                "| {model} | {canon} | {unit} | {price} |".format(
+                    model=model,
                     canon=f"`{rec['canonical_model']}`" if rec.get("canonical_model") else "—",
                     unit=rec["unit"],
                     price=_format_price(rec["price_usd"]),
@@ -461,6 +600,7 @@ def main() -> int:
     console.print(f"canonical aliases indexed: {len(alias_index)}")
 
     records = _load_snapshots(snapshot_dir)
+    records = carry_forward_failed_providers(snapshot_dir, records)
     submitted = _load_submitted_prices()
     console.print(f"records loaded: {len(records)} fetched + {len(submitted)} submitted")
     if not records and not submitted:

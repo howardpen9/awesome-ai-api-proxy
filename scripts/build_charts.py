@@ -105,9 +105,16 @@ def _fmt(price: float) -> str:
 def _stamp(ax, prices_doc: dict) -> None:
     snapshot_date = prices_doc.get("snapshot_date", "")
     record_count = len(prices_doc.get("records", []))
+    carried = sorted({
+        rec.get("provider_id")
+        for rec in prices_doc.get("records", [])
+        if isinstance(rec, dict) and rec.get("carried_forward")
+    })
+    carried_note = f"  ·  carried forward: {', '.join(carried)}" if carried else ""
     ax.text(
         1.0, -0.16,
-        f"snapshot {snapshot_date}  ·  {record_count} records across {len(PROVIDERS)} providers  ·  "
+        f"snapshot {snapshot_date}  ·  {record_count} records across {len(PROVIDERS)} providers"
+        f"{carried_note}  ·  "
         "awesome-ai-api-proxy",
         ha="right", va="top",
         transform=ax.transAxes,

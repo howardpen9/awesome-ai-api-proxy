@@ -854,6 +854,21 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: llm11
+    url: https://www.llm11.com
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI- and Anthropic-compatible API gateway that routes each request across a declared model pool and returns a per-request receipt with the model used, the checks run and their cost; prepaid credits bought by card; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

@@ -803,6 +803,20 @@ global_gateways:
     notes:
       en: "OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified."
 
+  - name: ModelSite
+    url: https://modelsite.ai/en/
+    type: aggregator
+    status: unverified
+    models: [anthropic, openai, deepseek, zhipu, qwen, minimax, moonshot]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible (chat/completions, responses) and Anthropic-compatible (messages) API at https://api.modelsite.ai/v1 for Claude, GPT, DeepSeek, GLM, Qwen, MiniMax and Kimi chat models plus image and video models; prepaid pay-as-you-go with public per-model prices; operator-submitted, not independently verified."
+
   - name: Kantro
     url: https://kantro.dev
     type: mixed

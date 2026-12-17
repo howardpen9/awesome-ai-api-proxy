@@ -917,3 +917,17 @@ self_hosted_alternatives:
     risk_flags: [operator_submitted]
     notes:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
+
+  - name: AI Panel
+    url: https://github.com/ai-dashboad/ai-panel
+    type: gateway-oss
+    status: unverified
+    models: [openai, anthropic, google, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "MIT Go (Kratos) + React self-hosted gateway with an OpenAI-compatible multi-provider API, per-token billing, user quotas, failover and usage analytics; you supply your own provider keys."

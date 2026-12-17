@@ -854,6 +854,20 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: Hopscotch
+    url: https://hopscotchlabs.ai
+    type: aggregator
+    status: unverified
+    models: [openai, anthropic, gemini, deepseek, qwen, zhipu, moonshot, xai, mistral, minimax, meta, cohere]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Canadian OpenAI-compatible router (base https://api.hopscotchlabs.ai/v1, Chat Completions) with model ids pinned as provider/model (for example z-ai/glm-5.3); /v1/models lists them and needs a key; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

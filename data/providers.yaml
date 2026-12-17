@@ -779,7 +779,7 @@ global_gateways:
     type: aggregator
     status: unverified
     payment: [crypto]
-    models: [openai, anthropic, gemini, deepseek, mistral, meta, cohere, xai]
+    models: [openai, anthropic, glm, kimi, qwen, deepseek, doubao, minimax]
     last_verified: null
     verified_by: community
     entity_registered: unknown

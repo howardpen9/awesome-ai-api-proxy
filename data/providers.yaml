@@ -779,7 +779,7 @@ global_gateways:
     type: aggregator
     status: unverified
     payment: [crypto]
-    models: [openai, anthropic, gemini, deepseek, mistral, meta, cohere, xai]
+    models: [openai, anthropic, glm, kimi, qwen, deepseek, doubao, minimax]
     last_verified: null
     verified_by: community
     entity_registered: unknown
@@ -787,7 +787,7 @@ global_gateways:
     supports_tools: unknown
     risk_flags: [operator_submitted]
     notes:
-      en: "OpenAI-compatible gateway routing Anthropic, OpenAI, Gemini, DeepSeek and other providers on one key; paid plans are billed monthly in crypto."
+      en: "Flat-rate OpenAI-compatible AI API gateway with per-request pricing from $19/mo (500 requests/day) to $129/mo (8,000/day) across 33 AI coding models (Claude, GPT, GLM, Kimi, Qwen, DeepSeek, MiniMax); works with Claude Code, Cursor, Codex and Cline, includes MCP, and offers a free trial of 50 requests with no card required."
 
   - name: Klinch
     url: https://klinch.app/en/

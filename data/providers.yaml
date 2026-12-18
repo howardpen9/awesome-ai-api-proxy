@@ -854,9 +854,31 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: Jarbird
+    url: https://jarbird.com/compare/
+    type: aggregator
+    status: unverified
+    payment: [crypto]
+    models: [openai, anthropic]
+    model_count: 65
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    pricing:
+      pricing_url: https://jarbird.com/compare/
+      api_url: https://jarbird.com/api/v1/sightings
+      pricing_currency: USD
+    notes:
+      en: "OpenRouter-compatible POST /api/v1/chat/completions meta-router for 65 Anthropic and OpenAI text models (not /v1/messages or Responses API). Routes cache-aware across canary-probed third-party relays plus OpenRouter fallback at 0% beta markup, capped never above OpenRouter list. Relays see and may log ordinary prompts; passing provider.zdr: true or data_collection: deny routes strictly to OpenRouter. Prepaid USDC from $1 on Base/Polygon/Arbitrum ($10 Ethereum; USDT on Ethereum $10). Public unauthenticated JSON catalog at /api/v1/sightings and hourly diff at https://elevenyellow.github.io/openrouter-vs-jarbird-live/."
+
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------
+
 self_hosted_alternatives:
   - name: One-API
     url: https://github.com/songquanpeng/one-api

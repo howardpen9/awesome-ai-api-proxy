@@ -854,6 +854,22 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Self-submitted by the operator (Heli team). Not independently verified.
+  - name: Heli
+    url: https://getheli.ru
+    type: aggregator
+    status: unverified
+    payment: [card, enterprise-invoice]
+    models: [openai, anthropic, gemini, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Russian-billed OpenAI-compatible gateway (https://getheli.ru/v1) to more than 450 models, usable from Russia without a VPN; prepaid balance in rubles topped up by Russian card or SBP, or by invoice for Russian companies and sole proprietors."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

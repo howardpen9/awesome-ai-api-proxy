@@ -854,6 +854,22 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Self-submitted by the operator (LōD Technologies). Not independently verified.
+  - name: CLōD
+    url: https://clod.io
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [google, qwen, arcee, bytedance, kling, minimax, openai, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible API (base https://api.clod.io/v1) for text, image and video models (Seedance, Kling, MiniMax and others) on one prepaid key, with a remote MCP server at https://api.clod.io/mcp; free tier with no card (3 free text models, 50 requests and 200K tokens/day); operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

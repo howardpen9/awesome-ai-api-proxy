@@ -123,6 +123,7 @@ market, not a workaround niche.
 |---|---|---|---|
 | 🟢 [OpenRouter](https://openrouter.ai) | aggregator | Card/Crypto | Official-authorized routing, ~5% markup. ARR reportedly $5M (2025-05) to ~$50M (early 2026). Public JSON API at /api/v1/models with normalized per-token pricing. |
 | 🟢 [MiniMax Open Platform](https://platform.minimax.io) | official | — | MiniMax first-party API platform (type official); OpenAI https://api.minimax.io/v1 and Anthropic https://api.minimax.io/anthropic bases; pricing https://platform.minimax.io/docs/pricing/overview; stream and tools documented https://platform.minimax.io/docs/api-reference/text-chat-openai and https://platform.minimax.io/docs/guides/text-m3-function-call. |
+| 🟡 [Mistral AI](https://console.mistral.ai) | official | — | Mistral AI first-party API (type official, not a relay); base https://api.mistral.ai/v1 plus EU/US regional endpoints; pricing https://docs.mistral.ai/inference/pricing; streaming and tools documented at https://docs.mistral.ai/inference/conversations/chat-completion and https://docs.mistral.ai/inference/conversations/function-calling. |
 | 🟢 [Atlas Cloud](https://www.atlascloud.ai) | aggregator | Card | Multi-modal aggregator; image/video heavy (Grok Imagine, Kling, ByteDance, Vidu). On 2026-12-03, GET /v1/models returned 401 without a key, so the price table carries the 2026-10-22 snapshot forward instead of dropping those rows. |
 | 🟢 [Relaydance](https://relaydance.com) | mixed | Alipay/WeChat/Card | 新-API (Calcium-Ion fork) operator focused on xAI Grok + ByteDance Doubao. Public /api/pricing returns ratio-based pricing (model_ratio × $2 / 1M tokens). |
 | 🟢 [LiteLLM](https://litellm.ai) | gateway-oss | — | Open-source gateway + enterprise tier. Self-hosted; not retail. |
@@ -143,6 +144,8 @@ market, not a workaround niche.
 | 🟡 [Klinch](https://klinch.app/en/) | aggregator | — | OpenAI- and Anthropic-compatible API (base https://api.klinch.cloud/v1) for Claude, GPT, Gemini, DeepSeek and Grok on one key; examples at https://klinch.app/en/examples/; operator-submitted, not independently verified. |
 | 🟡 [Kantro](https://kantro.dev) | mixed | Crypto | OpenAI- and Anthropic-compatible gateway exposing /v1/chat/completions, /v1/responses, and /v1/messages; prepaid token billing with per-key spend limits and model allowlists. |
 | 🟡 [AstraPro](https://astrapro.shop) | mixed | Card | Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing. |
+| 🟡 [Impact Relay](https://impact-relay.com) | aggregator | Card/Crypto | OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified. |
+| 🟡 [Gorizont AI](https://gorizont-ai.duckdns.org) | aggregator | Crypto | OpenAI-compatible gateway at https://gorizont-ai.duckdns.org/v1 over open-weight models: 10 ids, 8 abliterated low-refusal, 1M-token context, output clamped at 32,768, from $0.0385 per 1M input ($0.0055 cached); keys and crypto top-ups from $5 run through a Telegram bot, no email or KYC. |
 <!-- providers:global_gateways:end -->
 
 ## Self-hosted alternatives
@@ -179,6 +182,7 @@ You give up the relay's Alipay/WeChat convenience and accept ops overhead.
 | 🟡 [gateway-price-check (CLI)](https://github.com/happy520ai/gateway-price-check) | Zero-dependency CLI: one unauthenticated GET /v1/models per endpoint, five-way verdict (YES/NO/AUTH/ERR/UNKNOWN) that keeps 'no prices published' separate from 'I could not read it'; CI re-runs it over 11 gateways daily and archives the raw readings. |
 | 🟡 [Folkbench](https://folkbench.com/arena) | Public relay snapshot with 24h availability, time-to-first-token, and listed price, plus a degradation-monitor page for identity-probe agreement, token stats, and model-fingerprint fields. Ordering follows the site's rules, including partner tier and editorial adjustments; some data are labeled display samples. |
 | 🟡 [CoderPlan](https://coderplan.ai) | Community-submitted; claims 50+ models incl. OpenAI/Anthropic/Google/DeepSeek/xAI. |
+| 🟡 [GPTGo](https://gptgo.cc) | Open-source aggregator tracking public multipliers and top-up ratios of 2,900+ relays with hourly refresh; includes availability monitoring and a 128K needle self-test. Repo: github.com/robbinsz/gptgo. |
 <!-- providers:comparison_tools:end -->
 
 ## Want your relay listed?

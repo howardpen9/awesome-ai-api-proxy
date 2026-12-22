@@ -854,6 +854,23 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Operator submission (Gorizont AI), 2026-12-22; figures taken from the public price feed.
+  - name: Gorizont AI
+    url: https://gorizont-ai.duckdns.org
+    type: aggregator
+    status: unverified
+    payment: [crypto]
+    models: [deepseek, qwen, moonshot, zhipu, minimax, xiaomi]
+    model_count: 10
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "OpenAI-compatible gateway at https://gorizont-ai.duckdns.org/v1 over open-weight models: 10 ids, 8 abliterated low-refusal, 1M-token context, output clamped at 32,768, from $0.0385 per 1M input ($0.0055 cached); keys and crypto top-ups from $5 run through a Telegram bot, no email or KYC."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

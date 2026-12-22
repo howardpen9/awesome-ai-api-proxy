@@ -854,6 +854,23 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: Veselo
+    url: https://veselo.ai
+    type: aggregator
+    status: unverified
+    payment: [card, enterprise-invoice]
+    models: [deepseek, qwen, zhipu, moonshot, xai, mistral, meta, cohere, minimax]
+    model_count: 205
+    provider_count: 28
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Hosted OpenAI-compatible (/v1) and Anthropic Messages (/v1/messages) API plus Streamable HTTP MCP (/mcp) covering 205 text, video, image, TTS, music, STT, and embedding models; prepaid RUB balance from 100 RUB (SBP, cards, B2B invoice); public /v1/models and OpenAPI spec; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

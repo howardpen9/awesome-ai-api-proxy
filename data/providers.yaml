@@ -854,6 +854,22 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Landed from PR. Operator self-submission.
+  - name: CoderPlan
+    url: https://coderplan.ai
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "API relay covering 51 Claude and GPT family models for coding agents such as Claude Code and Codex CLI; cache-optimized usage pricing, credits at 1 CNY = 1 USD; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

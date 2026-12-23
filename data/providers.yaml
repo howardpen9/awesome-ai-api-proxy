@@ -854,6 +854,22 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Landed from PR. Operator self-submission.
+  - name: 11book
+    url: https://11book.ai
+    type: aggregator
+    status: unverified
+    payment: [card]
+    models: [openai, anthropic]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "One key for 33 Claude and GPT family models via OpenAI- and Anthropic-compatible endpoints; usage-based billing with public machine-readable pricing and itemized cost records; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

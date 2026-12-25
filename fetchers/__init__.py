@@ -13,6 +13,7 @@ from importlib import import_module
 from typing import Callable
 
 REGISTRY: dict[str, str] = {
+    "martllm": "fetchers.martllm",
     "openrouter": "fetchers.openrouter",
     "atlascloud": "fetchers.atlascloud",
     "relaydance": "fetchers.relaydance",

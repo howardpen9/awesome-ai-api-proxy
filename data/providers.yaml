@@ -917,3 +917,18 @@ self_hosted_alternatives:
     risk_flags: [operator_submitted]
     notes:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
+
+  - name: 9RouterX
+    url: https://github.com/yanstd888/9routerx
+    type: gateway-oss
+    status: unverified
+    models: [openai, anthropic, google, deepseek, groq, mistral, qwen]
+    provider_count: 416
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "MIT single-binary Go self-hosted LLM gateway with OpenAI, Anthropic, and Responses endpoints, automatic failover, reversible context compaction, semantic caching, and per-key budgets; docs at https://9routerx.yanstd.dev."

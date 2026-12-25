@@ -407,6 +407,29 @@ comparison_tools:
       zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
 
 global_gateways:
+  - name: MartLLM
+    url: https://martllm.com
+    type: aggregator
+    status: unverified
+    payment: [card, crypto]
+    models: [openai, anthropic, google, meta, mistral, deepseek, xai]
+    provider_count: 50
+    last_verified: null
+    verified_by: community
+    entity_registered: true
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    pricing:
+      pricing_url: https://martllm.com/llm-api-pricing
+      api_url: https://api.martllm.com/api/v1/public/prices
+      fetcher: martllm
+      pricing_currency: USD
+    notes:
+      en: "Marketplace routing to third-party providers; several sellers offer each model and the request is billed at the cheapest live offer, which is what the fetcher records as the floor. Keyless price endpoint at /api/v1/public/prices; a dry run (?validate) and a max_cost cap price a call before it is charged."
+      zh-TW: "市集式路由至第三方供應商，每個模型有多家賣家報價，請求以當下最便宜的報價計費（抓取器記錄此最低價）。/api/v1/public/prices 免金鑰；發出前可用 validate 乾跑與 max_cost 上限先報價。"
+      zh-CN: "市集式路由至第三方供应商，每个模型有多家卖家报价，请求以当下最便宜的报价计费（抓取器记录此最低价）。/api/v1/public/prices 免密钥；发出前可用 validate 干跑与 max_cost 上限先报价。"
+
   - name: OpenRouter
     url: https://openrouter.ai
     type: aggregator

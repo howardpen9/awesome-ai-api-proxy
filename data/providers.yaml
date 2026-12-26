@@ -854,6 +854,24 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+
+  # Self-submitted by the operator. Not independently verified.
+  - name: SuperToken
+    url: https://supertoken.id
+    type: aggregator
+    status: unverified
+    payment: [crypto]
+    models: [deepseek, anthropic, qwen, minimax, openai]
+    model_count: 50
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Prepaid AI API marketplace with one OpenAI-compatible and Anthropic-compatible key for 50 listed models; one-time top-up in IDR, including QRIS, or USDT TRC20; supertoken.id currently redirects to std.ai.id; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

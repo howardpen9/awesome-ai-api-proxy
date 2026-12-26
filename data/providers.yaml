@@ -839,6 +839,27 @@ global_gateways:
     notes:
       en: "Russian-billed gateway serving only Anthropic Claude models (11 model IDs, /v1/messages and /v1/chat/completions); prepaid top-ups in RUB from 425 RUB; public new-api pricing JSON at /api/pricing."
 
+  - name: TokenLynk (飞梁API)
+    url: https://tokenlynk.online
+    type: aggregator
+    status: unverified
+    models: [openai, anthropic, gemini, deepseek]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Public USD prices vary by model, group and billing unit, with service limited to supported regions outside mainland China."
+      zh-TW: "公開美元報價按模型、分組及計費單位區分，服務僅限中國大陸以外的支援地區。"
+      zh-CN: "公开美元报价按模型、分组及计费单位区分，服务仅限中国大陆以外的支持地区。"
+    pricing:
+      pricing_url: https://tokenlynk.online/home#models
+      api_url: https://tokenlynk.online/api/pricing
+      fetcher: tokenlynk
+      pricing_currency: USD
+
   - name: Impact Relay
     url: https://impact-relay.com
     type: aggregator

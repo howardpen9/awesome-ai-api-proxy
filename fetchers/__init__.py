@@ -24,6 +24,7 @@ REGISTRY: dict[str, str] = {
     "teamorouter": "fetchers.teamorouter",
     "bettertoken": "fetchers.bettertoken",
     "mistral": "fetchers.mistral",
+    "tokenlynk": "fetchers.tokenlynk",
 }
 
 

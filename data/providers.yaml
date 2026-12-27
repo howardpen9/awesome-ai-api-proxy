@@ -306,6 +306,23 @@ china_relays:
       zh-TW: "OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
+  - name: LwyLink
+    url: https://lwylink.xyz
+    type: mixed
+    status: unverified
+    payment: [alipay]
+    models: [openai, gemini, deepseek, moonshot]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Sub2API-based OpenAI-compatible gateway (base https://lwylink.xyz/v1, backup https://api.lwylink.xyz/v1) with pay-as-you-go prepaid balance and a public live USD/CNY pricing page at https://lwylink.xyz/pricing; operator-submitted, not independently verified."
+      zh-TW: "基於 Sub2API 的 OpenAI 相容 API 閘道（https://lwylink.xyz/v1，備用 https://api.lwylink.xyz/v1），預付按量計費，提供免登入即時美元/人民幣官價對比頁 https://lwylink.xyz/pricing；運營方自提，未經獨立核驗。"
+      zh-CN: "基于 Sub2API 的 OpenAI 兼容 API 网关（https://lwylink.xyz/v1，备用 https://api.lwylink.xyz/v1），预付按量计费，提供免登录实时美元/人民币官价对比页 https://lwylink.xyz/pricing；运营方自提，未经独立核验。"
+
 # ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------

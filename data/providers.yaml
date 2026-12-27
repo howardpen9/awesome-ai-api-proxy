@@ -854,6 +854,18 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  - name: Sinfano
+    url: https://sinfano.com
+    type: aggregator
+    status: unverified
+    payment: [card]
+    last_verified: null
+    verified_by: community
+    supports_stream: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Prepaid OpenAI-compatible API with per-token chat completions, streaming, and a public model and price catalog at https://sinfano.com/models."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

@@ -917,3 +917,17 @@ self_hosted_alternatives:
     risk_flags: [operator_submitted]
     notes:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
+
+  - name: RK Gateway
+    url: https://github.com/ReiKappel/rk-gateway
+    type: gateway-oss
+    status: unverified
+    models: [openai, anthropic, google, deepseek, groq, mistral]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Self-hosted Python/FastAPI AI gateway with OpenAI- and Anthropic-compatible (/v1/messages SSE) APIs, lower-cost/flagship routing, exact-match response cache, per-key USD budgets, and an Agent Loop Guard; users supply their own provider keys."

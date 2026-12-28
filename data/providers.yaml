@@ -854,6 +854,28 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+  # Operator self-submission (operator-self). Tier B: public pricing JSON at
+  # /v1/public-model-pricing, read by fetchers/newrouters.py.
+  - name: NewRouters
+    url: https://newrouters.com
+    type: aggregator
+    status: unverified
+    payment: [crypto]
+    models: [gemini]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    pricing:
+      pricing_url: https://newrouters.com/model
+      api_url: https://newrouters.com/v1/public-model-pricing
+      fetcher: newrouters
+      pricing_currency: USD
+    notes:
+      en: "Gateway for asynchronous image and video generation tasks (POST /v1/tasks, poll GET /v1/tasks/{id}) and Gemini-protocol language models; public catalogs at /v1/models and /v1/media-models and public pricing JSON at /v1/public-model-pricing; usage-based paid billing with USDT top-ups; operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

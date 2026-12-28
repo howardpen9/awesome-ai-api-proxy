@@ -307,6 +307,24 @@ china_relays:
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
 # ---------------------------------------------------------------------------
+
+  - name: 元启AI (YQI AI)
+    url: https://api.yqiai.ai
+    type: aggregator
+    status: unverified
+    payment: [alipay, wechat]
+    models: [anthropic, openai, gemini]
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: unknown
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "One key for Claude, GPT and Gemini via OpenAI- and Anthropic-compatible protocols; Alipay and WeChat Pay accepted."
+      zh-TW: "一個 Key 調用 Claude、GPT 與 Gemini，相容 OpenAI 與 Anthropic 協議；支援微信與支付寶付款。"
+      zh-CN: "一个 Key 调用 Claude、GPT 与 Gemini，兼容 OpenAI 与 Anthropic 协议；支持微信与支付宝付款。"
+
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------
 comparison_tools:

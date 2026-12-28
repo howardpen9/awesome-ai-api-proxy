@@ -307,6 +307,30 @@ china_relays:
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
 # ---------------------------------------------------------------------------
+  - id: nexusvai
+    name: NexusVAI
+    name_zh: NexusVAI
+    url: https://www.nexusvai.xyz/api/
+    api_base: https://cn.nexusvai.xyz/v1
+    type: mixed
+    category: china
+    region: unknown
+    protocols: [openai]
+    models: [gpt, claude, gemini]
+    payment: [alipay]
+    pricing:
+      model: payg
+      notes: "GPT TEAM group 0.0520x, free FAST tier; Claude Code 0.75x; CC MAX/PRO mixed pool 0.7x; Gemini per-request; Chinese domestic models. Verify on-site."
+    status: unverified
+    verified: false
+    featured: false
+    affiliate: false
+    flags: [operator-self]
+    added: 2026-12-29
+    notes_en: "OpenAI-compatible relay; one key for all models; /v1/models probeable. Contact: feswatnouumsz@gmail.com, QQ group 1076256254. Operator-submitted, not independently verified."
+    notes_zh: "OpenAI 兼容中转站，一个 Key 调所有模型，/v1/models 可探测。联系：feswatnouumsz@gmail.com，QQ 群 1076256254。运营者自荐，未经独立验证。"
+
+# ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------
 comparison_tools:

@@ -306,6 +306,24 @@ china_relays:
       zh-TW: "OpenAI 相容 AI API 閘道；一個金鑰一個端點，按量計費；支援 /v1/chat/completions 與 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
       zh-CN: "OpenAI 兼容 AI API 网关；一个密钥一个端点，按量计费；支持 /v1/chat/completions 与 Anthropic /v1/messages；API base https://api.niceai.dev（SDK base_url https://api.niceai.dev/v1）。"
 
+  - name: StochEdge
+    url: https://www.stochedge.com
+    type: mixed
+    status: unverified
+    payment: [alipay]
+    models: [anthropic, openai, gemini]
+    model_count: 14
+    last_verified: null
+    verified_by: community
+    entity_registered: unknown
+    supports_stream: true
+    supports_tools: true
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Closed-model API gateway (api.stochedge.com) covering 14 Claude/GPT-6/Gemini 4 models over native /v1/messages, /v1/responses, /v1/chat/completions, and /v1beta; operator states zero prompt injection and cache passthrough; Alipay CNY 30 min, no free trial."
+      zh-TW: "閉源模型 API 閘道（api.stochedge.com），提供 14 款 Claude／GPT-6／Gemini 4 模型，支援原生 /v1/messages、/v1/responses、/v1/chat/completions 與 /v1beta；聲明零提示詞注入與快取透傳；支付寶 ¥30 起充、無免費額度。"
+      zh-CN: "闭源模型 API 网关（api.stochedge.com），提供 14 款 Claude／GPT-6／Gemini 4 模型，支持原生 /v1/messages、/v1/responses、/v1/chat/completions 与 /v1beta；声明零提示词注入与缓存透传；支付宝 ¥30 起充、无免费额度。"
+
 # ---------------------------------------------------------------------------
 # Comparison / monitoring tools (中轉站對比工具)
 # ---------------------------------------------------------------------------

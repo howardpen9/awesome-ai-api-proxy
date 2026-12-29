@@ -406,6 +406,18 @@ comparison_tools:
       zh-TW: "開源聚合工具，追蹤 2,900+ 中繼站的公開倍率與充值比例（每小時更新），附可用性監測與 128K 埋針自測。程式碼：github.com/robbinsz/gptgo。"
       zh-CN: "开源聚合工具，追踪 2900+ 中转站的公开倍率与充值比例（每小时更新），附可用性监测与 128K 埋针自测。代码：github.com/robbinsz/gptgo。"
 
+  - name: 中转查 (Zhongzhuancha)
+    url: https://zhongzhuancha.com/transit
+    type: comparison
+    status: unverified
+    last_verified: null
+    verified_by: community
+    risk_flags: [operator_submitted]
+    notes:
+      en: "72-hour real-call availability monitor, model price directory, and open-source audit CLI (github.com/abcabc354/zhongzhuancha-relay-audit) covering 30+ monitored relays."
+      zh-TW: "30+ 家中轉站 72 小時真實呼叫可用率監測、公開比價目錄與開源審計 CLI（github.com/abcabc354/zhongzhuancha-relay-audit）。"
+      zh-CN: "30+ 家中转站 72 小时真实调用可用率监测、公开比价目录与开源审计 CLI（github.com/abcabc354/zhongzhuancha-relay-audit）。"
+
 global_gateways:
   - name: OpenRouter
     url: https://openrouter.ai

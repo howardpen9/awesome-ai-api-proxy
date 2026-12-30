@@ -854,6 +854,20 @@ global_gateways:
     notes:
       en: "OpenAI-compatible API (base https://api.impact-relay.com/v1) that also accepts Anthropic Messages requests at /v1/messages; prepaid per-token balance topped up by card, SBP or crypto; public /v1/models lists model ids with USD prices; operator-submitted, not independently verified."
 
+
+  - name: Routanta
+    url: https://api.opctool.top
+    type: aggregator
+    status: unverified
+    last_verified: null
+    verified_by: community
+    entity_registered: false
+    supports_stream: true
+    supports_tools: unknown
+    risk_flags: [operator_submitted]
+    notes:
+      en: "Prepaid pay-as-you-go gateway with 103 text models and public per-model pricing; balance never expires and unused paid balance is refundable. Operator-submitted, not independently verified."
+
 # ---------------------------------------------------------------------------
 # Self-hosted alternatives (自架閘道，供參考對比 — 非「中轉站」)
 # ---------------------------------------------------------------------------

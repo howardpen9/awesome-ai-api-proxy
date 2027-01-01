@@ -919,7 +919,7 @@ self_hosted_alternatives:
       en: "Go-based self-hosted AI gateway with an OpenAI-compatible API, multi-provider routing, fallbacks, load balancing, and observability; users supply their own provider keys."
 
   - name: RK Gateway
-    url: https://github.com/ReiKappel/rk-gateway
+    url: https://github.com/ReiKappel/rk-gateway-public
     type: gateway-oss
     status: unverified
     models: [openai, anthropic, google, deepseek, groq, mistral]
